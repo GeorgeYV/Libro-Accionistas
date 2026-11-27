@@ -64,7 +64,7 @@ export function normalizarDireccion(texto) {
 export function normalizarTelefonos(lista) {
   if (typeof lista !== 'string') return lista;
   return lista.split('&').map((t) => {
-    const s = t.trim();
+    const s = repararCodificacion(t).trim(); // primero se repara: un carácter dañado ("Â") no es una letra
     // Sin dígitos ("N/A"), o con letras, "/" o "," (dos números, extensión): se conserva para no cambiar su significado.
     if (!/\d/.test(s) || /[A-Za-zÀ-ÿ/,]/.test(s)) return s;
     return (s.startsWith('+') ? '+' : '') + s.replace(/\D/g, '');

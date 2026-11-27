@@ -40,6 +40,7 @@ test('normalizarTelefonos: dígitos y + por elemento, conserva cantidad', () => 
   expect(normalizarTelefonos('099&&02')).toBe('099&&02');
   expect(normalizarTelefonos(' N/A ')).toBe('N/A'); // sin dígitos: se conserva, nunca queda vacío
   expect(normalizarTelefonos('099-123-4567 / 02-2345678')).toBe('099-123-4567 / 02-2345678'); // dos números: no se unen
+  expect(normalizarTelefonos('099 123Â´4567')).toBe('0991234567'); // el carácter dañado no cuenta como letra
   expect(normalizarTelefonos('02 2345678 ext 12&099')).toBe('02 2345678 ext 12&099'); // extensión: se conserva
   expect(normalizarTelefonos('099 1&no tiene')).toBe('0991&no tiene');
 });
