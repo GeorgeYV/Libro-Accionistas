@@ -1,3 +1,5 @@
+import { normalizarNombre } from './texto';
+
 // Funciones puras de la vista de accionistas.
 
 export const ESTADOS_ACCIONISTA = [
@@ -59,7 +61,7 @@ export const conValorActual = (opciones, valor) => (valor && !opciones.includes(
  */
 export function planHerederos(existentes, nuevos) {
   const lista = nuevos
-    .map((h) => ({ her_identificacion: (h.her_identificacion || '').trim(), her_nombre: (h.her_nombre || '').trim() }))
+    .map((h) => ({ her_identificacion: (h.her_identificacion || '').trim(), her_nombre: normalizarNombre(h.her_nombre || '') }))
     .filter((h) => h.her_identificacion !== '');
   const porIdentificacion = new Map(existentes.map((e) => [e.her_identificacion, e]));
   const usados = new Set();

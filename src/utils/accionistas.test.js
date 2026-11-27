@@ -1,5 +1,5 @@
 import {
-  combinarAccionistas, separar, buscarAccionistas, limpiarIdentificacion, problemaIdentificacion, limpiarNombre, problemaNombre,
+  combinarAccionistas, separar, buscarAccionistas, planHerederos, limpiarIdentificacion, problemaIdentificacion, limpiarNombre, problemaNombre,
 } from './accionistas';
 
 const accionistas = [
@@ -50,8 +50,8 @@ describe('formulario de accionista', () => {
       { her_identificacion: '', her_nombre: 'vacío' },
     ]);
     expect(plan).toEqual({
-      crear: [{ her_identificacion: '333', her_nombre: 'Eva' }],
-      actualizar: [{ id: 'H1', her_nombre: 'Ana María' }],
+      crear: [{ her_identificacion: '333', her_nombre: 'EVA' }],
+      actualizar: [{ id: 'H1', her_nombre: 'ANA MARÍA' }],
       eliminar: ['H2'],
       total: 2,
     });
@@ -80,4 +80,11 @@ test('nombres: solo letras (con tildes y ñ) y espacios simples', () => {
   expect(problemaNombre('Núñez de la Peña')).toBe('');
   expect(problemaNombre('Juan2')).toMatch(/letras/);
   expect(problemaNombre('  ')).toBe('');
+});
+
+test('planHerederos normaliza el nombre y actualiza herederos con nombre antiguo', () => {
+  const plan = planHerederos([{ id: 'H1', her_identificacion: '111', her_nombre: 'ana pÃ©rez' }],
+    [{ her_identificacion: '111', her_nombre: 'ana pÃ©rez' }, { her_identificacion: '222', her_nombre: ' luis  muñoz ' }]);
+  expect(plan.actualizar).toEqual([{ id: 'H1', her_nombre: 'ANA PÉREZ' }]);
+  expect(plan.crear).toEqual([{ her_identificacion: '222', her_nombre: 'LUIS MUÑOZ' }]);
 });

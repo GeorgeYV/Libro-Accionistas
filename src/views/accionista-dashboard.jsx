@@ -17,6 +17,7 @@ import { cargarDashboardAccionista, registrarEnAsamblea, subirArchivo } from '..
 import { tieneRepresentante } from '../utils/asambleas';
 import { validarPdf, abrirArchivo } from '../services/archivos';
 import { MODELOS_CARTA } from '../utils/archivos';
+import { normalizarNombre } from '../utils/texto';
 import Cargando from '../components/cargando';
 
 const useStyles = makeStyles((theme) => ({
@@ -124,7 +125,7 @@ export default function AccionistaDashboard() {
   async function registrarse() {
     setGuardando(true);
     try {
-      const datos = { ...representante, representanteNombre: representante.representanteNombre.trim(), representanteDocumento: representante.representanteDocumento.trim() };
+      const datos = { ...representante, representanteNombre: normalizarNombre(representante.representanteNombre), representanteDocumento: representante.representanteDocumento.trim() };
       if (archivo) datos.representanteDI = await subirArchivo(archivo);
       const registro = await registrarEnAsamblea(seleccionada, accionista, datos);
       setAsambleas((lista) => lista.map((a) => (a.id === seleccionada.id ? { ...a, registro } : a)));

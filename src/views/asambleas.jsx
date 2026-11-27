@@ -27,6 +27,7 @@ import { resultadoVotacion } from '../utils/dividendos';
 import Cargando from '../components/cargando';
 import DividendosAsamblea from '../components/dividendosAsamblea';
 import { ACEPTA_PDF } from '../utils/archivos';
+import { normalizarNombre } from '../utils/texto';
 
 const useStyles = makeStyles((theme) => ({
   appBarSpacer: { ...theme.mixins.toolbar },
@@ -214,7 +215,7 @@ export default function Asambleas() {
     const item = listaAsistencia.find((i) => i.accionistaID === acc.id) || unirListaAsistencia([acc], [])[0];
     const registro = await guardarRegistro(asambleaSeleccionada, item, {
       presente: true,
-      representanteNombre: representado.nombre,
+      representanteNombre: normalizarNombre(representado.nombre),
       representanteDocumento: representado.identificacion,
       representanteDI: representado.documento,
     });

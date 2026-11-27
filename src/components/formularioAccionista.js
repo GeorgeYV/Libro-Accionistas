@@ -18,6 +18,7 @@ import { verificarCamposVacios } from './manejoAccionistas';
 import { filasContacto, unirContacto, separar, conValorActual } from '../utils/accionistas';
 import Cargando from './cargando';
 import { nombresPaises, PAISES_RESPALDO } from '../services/paises';
+import { normalizarCampos, CAMPOS_FORMULARIO } from '../utils/texto';
 
 export const TIPOS_CUENTA = ['Cta Aho', 'Cta Cte'];
 export const TIPOS_ACCIONES = [{ valor: 0, etiqueta: 'Ordinaria' }, { valor: 1, etiqueta: 'Desmaterializada' }];
@@ -166,12 +167,14 @@ export function useFormularioAccionista({ vacio, obligatorios: requeridos, valid
       return null;
     }
     const contacto = unirContacto(telefonos);
-    return {
+    const datos = {
       ...form,
       acc_telefonos: contacto.telefonos,
       acc_obs_telefonos: contacto.observaciones,
       acc_correos: correos.map((c) => c.trim()).filter(Boolean).join('&'),
     };
+    // Nombres, direcciones y teléfonos se guardan siempre con el estándar (MAYÚSCULAS con tildes y Ñ).
+    return { ...datos, ...normalizarCampos(datos, CAMPOS_FORMULARIO) };
   };
 
   const exito = (texto) => setMensaje({ tipo: 'success', texto, volver: true });
