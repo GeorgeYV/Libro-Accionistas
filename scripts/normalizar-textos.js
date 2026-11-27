@@ -42,7 +42,14 @@ function planReversion(respaldo, actuales) {
 // Ejemplo sin datos personales: a-z -> x, A-Z -> X, dígitos -> 9 (se ven mayúsculas, tildes, Ñ y caracteres dañados).
 const enmascarar = (v) => String(v).replace(/[a-z]/g, 'x').replace(/[A-Z]/g, 'X').replace(/\d/g, '9').slice(0, 40);
 
-module.exports = { planCambios, planReversion, enmascarar };
+// Caracteres que delatan codificación dañada. Lo que sigue dañado tras normalizar no se escribe: se corrige a mano.
+const DANADO = /[ÃÂâÅÆ�]/;
+const separarDanados = (cambios) => ({
+  aplicables: cambios.filter((c) => !DANADO.test(c.despues)),
+  manuales: cambios.filter((c) => DANADO.test(c.despues)),
+});
+
+module.exports = { planCambios, planReversion, enmascarar, separarDanados };
 
 // ---- Ejecución ---------------------------------------------------------------------------------
 if (require.main === module) {
@@ -98,7 +105,6 @@ if (require.main === module) {
     }
     return filas.length;
   };
-  const DANADO = /[ÃÂâÅÆ�]/;
 
   (async () => {
     console.log(`Entorno: ${env} · ${REVERTIR && process.argv.includes('--revertir') ? `REVERTIR ${REVERTIR}` : APLICAR ? 'APLICAR' : 'SIMULACIÓN'}\n`);
@@ -128,17 +134,17 @@ if (require.main === module) {
     resumen.forEach((r, k) => console.log(`  ${k.padEnd(38)} ${String(r.n).padStart(5)}   ${r.ejemplos.join('  |  ')}`));
     console.log(`\nValores a cambiar: ${cambios.length} en ${new Set(cambios.map((c) => `${c.tabla}|${c.id}`)).size} registros`);
     // Lo que la normalización no logra reparar queda a la vista para revisarlo a mano.
-    const sinReparar = cambios.filter((c) => DANADO.test(c.despues));
-    console.log(`Valores que siguen con caracteres dañados: ${sinReparar.length}`);
+    const { aplicables, manuales: sinReparar } = separarDanados(cambios);
+    console.log(`Valores que siguen con caracteres dañados (no se escriben; corregir a mano en la ficha): ${sinReparar.length}`);
     const fragmento = (v) => { const i = Math.max(0, String(v).search(DANADO) - 12); return enmascarar(String(v).slice(i)); };
-    sinReparar.slice(0, 10).forEach((c) => console.log(`  ${c.tabla}.${c.campo}  "…${fragmento(c.antes)}" -> "…${fragmento(c.despues)}"`));
+    sinReparar.forEach((c) => console.log(`  ${c.tabla} ${c.id} ${c.campo}  "…${fragmento(c.antes)}"`));
     if (!APLICAR || !cambios.length) { if (!APLICAR) console.log('Simulación: no se modificó nada. Ejecute con --aplicar.'); return; }
 
     const dir = path.join(RAIZ, 'scripts', 'respaldos');
     fs.mkdirSync(dir, { recursive: true });
     const respaldo = path.join(dir, `textos-${env}-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
-    fs.writeFileSync(respaldo, JSON.stringify(cambios, null, 1));
+    fs.writeFileSync(respaldo, JSON.stringify(aplicables, null, 1));
     console.log(`Respaldo: ${path.relative(RAIZ, respaldo)}`);
-    console.log(`Registros actualizados: ${await actualizar(cambios)}`);
+    console.log(`Registros actualizados: ${await actualizar(aplicables)}`);
   })().catch((e) => { console.error('Error:', e.message); process.exit(1); });
 }
