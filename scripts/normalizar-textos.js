@@ -39,7 +39,10 @@ function planReversion(respaldo, actuales) {
     .map((c) => ({ tabla: c.tabla, id: c.id, campo: c.campo, valor: c.antes }));
 }
 
-module.exports = { planCambios, planReversion };
+// Ejemplo sin datos personales: a-z -> x, A-Z -> X, dígitos -> 9 (se ven mayúsculas, tildes, Ñ y caracteres dañados).
+const enmascarar = (v) => String(v).replace(/[a-z]/g, 'x').replace(/[A-Z]/g, 'X').replace(/\d/g, '9').slice(0, 40);
+
+module.exports = { planCambios, planReversion, enmascarar };
 
 // ---- Ejecución ---------------------------------------------------------------------------------
 if (require.main === module) {
@@ -95,8 +98,6 @@ if (require.main === module) {
     }
     return filas.length;
   };
-  // Ejemplo sin datos personales: a-z -> x, A-Z -> X (se ven mayúsculas, tildes, Ñ y caracteres dañados).
-  const enmascarar = (v) => String(v).replace(/[a-z]/g, 'x').replace(/[A-Z]/g, 'X').slice(0, 40);
   const DANADO = /[ÃÂâÅÆ�]/;
 
   (async () => {

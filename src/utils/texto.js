@@ -51,12 +51,12 @@ const apostrofos = (t) => t.replace(/[‘’]/g, "'");
 
 export function normalizarNombre(texto) {
   if (typeof texto !== 'string') return texto;
-  return espacios(apostrofos(repararCodificacion(texto)).toLocaleUpperCase('es').replace(NO_NOMBRE, ''));
+  return espacios(apostrofos(repararCodificacion(texto)).toLocaleUpperCase('es').replace(/[ºª°]/g, '.').replace(NO_NOMBRE, ''));
 }
 
 export function normalizarDireccion(texto) {
   if (typeof texto !== 'string') return texto;
-  return espacios(apostrofos(repararCodificacion(texto)).toLocaleUpperCase('es').replace(/[º°]/g, '.').replace(NO_DIRECCION, ''));
+  return espacios(apostrofos(repararCodificacion(texto)).toLocaleUpperCase('es').replace(/[ºª°]/g, '.').replace(NO_DIRECCION, ''));
 }
 
 // Teléfonos separados por "&": a cada uno le deja dígitos y "+" inicial; conserva cantidad y orden (las observaciones
@@ -65,7 +65,8 @@ export function normalizarTelefonos(lista) {
   if (typeof lista !== 'string') return lista;
   return lista.split('&').map((t) => {
     const s = t.trim();
-    if (!/\d/.test(s)) return s; // sin dígitos ("N/A"): se conserva para no perder información
+    // Sin dígitos ("N/A"), o con letras, "/" o "," (dos números, extensión): se conserva para no cambiar su significado.
+    if (!/\d/.test(s) || /[A-Za-zÀ-ÿ/,]/.test(s)) return s;
     return (s.startsWith('+') ? '+' : '') + s.replace(/\D/g, '');
   }).join('&');
 }
@@ -75,7 +76,7 @@ export function normalizarCampos(registro, reglas) {
   const cambios = {};
   Object.entries(reglas).forEach(([campo, fn]) => {
     const valor = registro[campo];
-    if (typeof valor !== 'string' || valor === '') return;
+    if (typeof valor !== 'string' || valor.trim() === '') return; // vacíos o solo espacios: se dejan igual
     const nuevo = fn(valor);
     if (nuevo !== valor) cambios[campo] = nuevo;
   });

@@ -24,6 +24,7 @@ test('normalizarNombre: mayúsculas con tildes y Ñ, símbolos y espacios', () =
   expect(normalizarNombre("O'Brien & Cía. (Ltda)")).toBe("O'BRIEN & CÍA. (LTDA)");
   expect(normalizarNombre('O’Brien François')).toBe("O'BRIEN FRANÇOIS"); // apóstrofo tipográfico y letras extranjeras
   expect(normalizarNombre('PE´REZ')).toBe('PEREZ'); // el símbolo suelto se elimina sin partir la palabra
+  expect(normalizarNombre('Mª José')).toBe('M. JOSÉ'); // ª como abreviatura, igual que º
   expect(normalizarNombre('')).toBe('');
   expect(normalizarNombre(undefined)).toBeUndefined();
 });
@@ -38,12 +39,15 @@ test('normalizarTelefonos: dígitos y + por elemento, conserva cantidad', () => 
   expect(normalizarTelefonos('+593 99 123´4567')).toBe('+593991234567');
   expect(normalizarTelefonos('099&&02')).toBe('099&&02');
   expect(normalizarTelefonos(' N/A ')).toBe('N/A'); // sin dígitos: se conserva, nunca queda vacío
+  expect(normalizarTelefonos('099-123-4567 / 02-2345678')).toBe('099-123-4567 / 02-2345678'); // dos números: no se unen
+  expect(normalizarTelefonos('02 2345678 ext 12&099')).toBe('02 2345678 ext 12&099'); // extensión: se conserva
   expect(normalizarTelefonos('099 1&no tiene')).toBe('0991&no tiene');
 });
 
 test('normalizarCampos devuelve solo lo que cambia', () => {
   const r = { acc_nombre_completo: 'ana pérez', acc_direccion: 'AV. 6 DE DICIEMBRE', acc_pais: 'Ecuador', acc_cuenta_bancaria: '00123' };
   expect(normalizarCampos(r, CAMPOS_TEXTO.Accionista)).toEqual({ acc_nombre_completo: 'ANA PÉREZ' });
+  expect(normalizarCampos({ acc_direccion: '   ' }, CAMPOS_TEXTO.Accionista)).toEqual({}); // solo espacios: se deja igual
   expect(Object.keys(CAMPOS_TEXTO.Accionista)).not.toContain('acc_pais');
   expect(Object.keys(CAMPOS_FORMULARIO)).toEqual(expect.arrayContaining(['pn_primer_nombre', 'pj_razon_social', 'con_nombre', 'acc_telefonos']));
 });
