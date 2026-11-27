@@ -205,6 +205,8 @@ aprobar/anular en `blotter.jsx`, documentos requeridos mostrados en el diálogo 
 - Las vistas son muy grandes: hacer cambios acotados y leer la sección relevante antes de editar; extraer helpers
   reutilizables a `src/components/` (como `manejoAccionistas.js`) en vez de duplicar lógica.
 - Datos personales y bancarios de accionistas: no exponerlos en logs, URLs ni mensajes de error.
+- Textos (nombres, direcciones, banco, teléfonos): estándar MAYÚSCULAS con tildes y Ñ con `src/utils/texto.js`
+  (`normalizarCampos` + `CAMPOS_FORMULARIO`/`CAMPOS_TEXTO`), al guardar y en `scripts/normalizar-textos.js`. Países no se tocan.
 
 ## Git
 
