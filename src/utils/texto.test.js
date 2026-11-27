@@ -8,6 +8,9 @@ test('repara codificación simple y doble, y no toca texto correcto', () => {
   expect(repararCodificacion('ConcepciÃ³n')).toBe('Concepción');
   expect(repararCodificacion('â€˜LOS ALAMOSâ€™')).toBe('‘LOS ALAMOS’');
   expect(repararCodificacion('MUÃƒâ€˜OZ')).toBe('MUÑOZ'); // daño doble
+  expect(repararCodificacion('GarcÃ£Â­a')).toBe('García'); // variante del daño doble con £ en lugar de ƒ
+  expect(repararCodificacion('NÃ¢Â°10')).toBe('N°10'); // misma variante: ¢ en lugar de ‚
+  expect(repararCodificacion('ZaldumbideÃ¡')).toBe('Zaldumbideá'); // daño simple al final, sin variante
   expect(repararCodificacion('MuÃ±oz´ PÃ©rez')).toBe('Muñoz´ Pérez'); // un carácter suelto (´) no impide reparar el resto
   expect(repararCodificacion('MUÑOZ José')).toBe('MUÑOZ José');
   expect(repararCodificacion('Ã')).toBe('Ã'); // no decodifica a UTF-8 válido: se deja
@@ -34,6 +37,8 @@ test('normalizarTelefonos: dígitos y + por elemento, conserva cantidad', () => 
   expect(normalizarTelefonos('099 123 456&(02) 255-1234')).toBe('099123456&022551234');
   expect(normalizarTelefonos('+593 99 123´4567')).toBe('+593991234567');
   expect(normalizarTelefonos('099&&02')).toBe('099&&02');
+  expect(normalizarTelefonos(' N/A ')).toBe('N/A'); // sin dígitos: se conserva, nunca queda vacío
+  expect(normalizarTelefonos('099 1&no tiene')).toBe('0991&no tiene');
 });
 
 test('normalizarCampos devuelve solo lo que cambia', () => {

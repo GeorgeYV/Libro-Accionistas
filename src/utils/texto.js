@@ -26,7 +26,13 @@ function decodificarTramo(tramo) {
 // separado; un tramo que no decodifica queda igual. Texto sin tramos sospechosos no se toca.
 export function repararCodificacion(texto) {
   if (typeof texto !== 'string') return texto;
-  let actual = texto;
+  // Variante vista en los datos: en el daño doble, el carácter Windows-1252 0x80–0x9F que sigue a "Ã" llegó corrido a
+  // 0xA0–0xBF ("Ãƒ" como "Ã£", "Ã‚" como "Ã¢"). Solo se corrige si le sigue otro tramo dañado.
+  const BYTE_A_CP1252 = Object.fromEntries(Object.entries(CP1252).map(([c, b]) => [b, c]));
+  let actual = texto.replace(/Ã([ -¿])(?=[ÂÃâ])/g, (m, c) => {
+    const original = BYTE_A_CP1252[c.charCodeAt(0) - 0x20];
+    return original ? `Ã${original}` : m;
+  });
   for (let i = 0; i < 2; i++) {
     const siguiente = actual.replace(TRAMO, decodificarTramo);
     if (siguiente === actual) break;
@@ -59,6 +65,7 @@ export function normalizarTelefonos(lista) {
   if (typeof lista !== 'string') return lista;
   return lista.split('&').map((t) => {
     const s = t.trim();
+    if (!/\d/.test(s)) return s; // sin dígitos ("N/A"): se conserva para no perder información
     return (s.startsWith('+') ? '+' : '') + s.replace(/\D/g, '');
   }).join('&');
 }
