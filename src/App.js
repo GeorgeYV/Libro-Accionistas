@@ -11,7 +11,7 @@ import './components/estilosCustomAmplify.css';
 import Layout from './components/layout';
 import { perfilDe, accesoDe } from './components/navegacion';
 import Cargando from './components/cargando';
-import { cargarSesion, cerrarSesion } from './services/sesion';
+import { cargarSesion, cerrarSesion, salir } from './services/sesion';
 import Accionistas from './views/accionistas';
 import Cesion from './views/cesion';
 import Operaciones from './views/blotter';
@@ -107,7 +107,7 @@ function SinPerfil() {
         Su usuario no tiene un perfil habilitado en el Libro de Accionistas. Comuníquese con la administración.
       </Typography>
       <Box display="flex" justifyContent="center">
-        <Button variant="contained" color="primary" onClick={cerrarSesion}>Cerrar sesión</Button>
+        <Button variant="contained" color="primary" onClick={salir}>Cerrar sesión</Button>
       </Box>
     </Paper>
   );
@@ -118,12 +118,16 @@ function Principal() {
   const [sesion, setSesion] = useState(null);
 
   useEffect(() => {
-    if (authStatus !== 'authenticated') { setSesion(null); return; }
-    cargarSesion().then(setSesion).catch((err) => {
+    setSesion(null);
+    if (authStatus !== 'authenticated') return undefined;
+    let vigente = true;
+    cargarSesion().then((s) => { if (vigente) setSesion(s); }).catch((err) => {
+      if (!vigente) return;
       console.log('Error al cargar la sesión:', err.name);
       // Sin cerrar la sesión el Authenticator no vuelve a mostrar el formulario.
       cerrarSesion().catch(() => {});
     });
+    return () => { vigente = false; };
   }, [authStatus]);
 
   if (authStatus !== 'authenticated') return <Ingreso />;

@@ -11,7 +11,7 @@ import HelpOutlineIcon from '@material-ui/icons/HelpOutline';
 import logo from '../images/Unacem2.png';
 import { OPERACIONES, ALTAS, AYUDA, etiquetaRuta } from './navegacion';
 import { seccionDeRuta } from '../ayuda/contenido';
-import { cerrarSesion } from '../services/sesion';
+import { salir } from '../services/sesion';
 
 const drawerWidth = 240;
 const CESION = OPERACIONES[0];
@@ -112,7 +112,7 @@ export default function Header({ acceso, usuario, conMenu, open, handleDrawer })
             anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }} transformOrigin={{ vertical: 'top', horizontal: 'right' }}>
             <MenuItem disabled><Typography variant="caption">{usuario}</Typography></MenuItem>
             <Divider />
-            <MenuItem onClick={cerrarSesion}>Cerrar sesión</MenuItem>
+            <MenuItem onClick={salir}>Cerrar sesión</MenuItem>
           </Menu>
         </div>
       </Toolbar>

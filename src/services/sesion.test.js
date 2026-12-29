@@ -1,5 +1,5 @@
 import { getCurrentUser, fetchAuthSession, signOut } from 'aws-amplify/auth';
-import { cargarSesion, usuarioSesion, nombreUsuario, cerrarSesion } from './sesion';
+import { cargarSesion, usuarioSesion, nombreUsuario, cerrarSesion, salir } from './sesion';
 
 jest.mock('aws-amplify/auth', () => ({ getCurrentUser: jest.fn(), fetchAuthSession: jest.fn(), signOut: jest.fn() }));
 
@@ -37,4 +37,25 @@ test('cerrarSesion limpia lo guardado aunque signOut falle', async () => {
   await expect(cerrarSesion()).rejects.toThrow('sin red');
   expect(nombreUsuario()).toBe('');
   expect(usuarioSesion()).toBeNull();
+});
+
+test('una carga pendiente no revive la sesión cerrada', async () => {
+  let resolver;
+  getCurrentUser.mockReturnValue(new Promise((r) => { resolver = r; }));
+  fetchAuthSession.mockResolvedValue({ tokens: { accessToken: { payload: {} } } });
+  const carga = cargarSesion();
+  await cerrarSesion();
+  resolver({ username: 'ana' });
+  await carga;
+  expect(nombreUsuario()).toBe('');
+});
+
+test('salir recarga la página si signOut falla', async () => {
+  const original = window.location;
+  delete window.location;
+  window.location = { reload: jest.fn() };
+  signOut.mockRejectedValueOnce(new Error('sin red'));
+  await salir();
+  expect(window.location.reload).toHaveBeenCalled();
+  window.location = original;
 });
