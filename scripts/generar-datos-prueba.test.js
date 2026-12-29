@@ -9,7 +9,8 @@ const suma = (lista) => lista.reduce((s, t) => s + t.tit_acciones, 0);
 
 assert.strictEqual(datos.Accionista.length, 20);
 datos.Accionista.forEach((a) => {
-  assert.strictEqual(suma(titulos.filter((t) => t.tit_accionista_id === a.id && t.tit_estado === 1)), a.acc_cantidad_acciones, a.id);
+  assert.strictEqual(suma(titulos.filter((t) => t.tit_accionista_id === a.id)), a.acc_cantidad_acciones, a.id);
+  titulos.filter((x) => x.tit_accionista_id === a.id).forEach((x) => assert.strictEqual(x.tit_estado, a.acc_estado === 3 ? 0 : 1, x.id));
   assert.strictEqual(a.acc_participacion, a.acc_cantidad_acciones / 10000);
   assert.match(a.acc_nombre_completo, /^PRUEBA /);
   assert.strictEqual(a.acc_nombre_completo, a.acc_nombre_completo.toUpperCase());

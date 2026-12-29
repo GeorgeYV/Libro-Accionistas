@@ -70,7 +70,7 @@ function generarDatos({ accionistas, acciones }) {
       id: `PRUEBA-T${String(n + 1).padStart(3, '0')}`,
       tit_accionista_id: datos.Accionista[duenio].id,
       tit_acciones: cantidad,
-      tit_estado: 1,
+      tit_estado: datos.Accionista[duenio].acc_estado === 3 ? 0 : 1, // como deja la app un Bloqueo
       tit_desde: desde,
       tit_hasta: desde + cantidad - 1,
       tit_padre: RAIZ,
@@ -95,7 +95,11 @@ async function main() {
     console.log(`${tabla}: ${filas.length}`);
     if (!aplicar) continue;
     for (const input of filas) {
-      await gql(`mutation($input: Create${tabla}Input!) { create${tabla}(input: $input) { id } }`, { input });
+      try {
+        await gql(`mutation($input: Create${tabla}Input!) { create${tabla}(input: $input) { id } }`, { input });
+      } catch (err) {
+        throw new Error(`${tabla} ${input.id}: ${err.message}`);
+      }
     }
   }
   console.log(aplicar ? '\nDatos de prueba creados.' : '\nSimulación: no se modificó nada. Ejecute con --aplicar.');
