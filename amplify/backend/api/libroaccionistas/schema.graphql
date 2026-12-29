@@ -77,7 +77,7 @@ type Conyuge @model @auth(rules: [{allow: public}]) {
 }
 
 # byAccionista: dividendos de un accionista (reporte por accionista y cambios de dueño) sin recorrer toda la tabla.
-type DividendosTitulos @model @key(name: "byAccionista", fields: ["div_tit_accionista_id"], queryField: "dividendosTitulosByAccionista") @auth(rules: [{allow: public}]) {
+type DividendosTitulos @model @auth(rules: [{allow: public}]) {
   id: ID!
   div_tit_participacion: Float
   div_tit_dividendo: Float
@@ -87,7 +87,7 @@ type DividendosTitulos @model @key(name: "byAccionista", fields: ["div_tit_accio
   div_tit_documento: String
   div_tit_ddiv_id: String
   div_tit_titulo_id: String
-  div_tit_accionista_id: String
+  div_tit_accionista_id: String @index(name: "byAccionista", queryField: "dividendosTitulosByAccionista")
   # Control de cobertura anual: qué acciones (rango) recibieron este dividendo.
   div_tit_periodo: Int
   div_tit_desde: Int
@@ -324,9 +324,9 @@ type Asamblea @model @auth(rules: [{allow: public}]) {
 }
 
 # Foto de los títulos al armar la lista de la asamblea (incluye accionistas bloqueados).
-type TituloxJunta @model @key(name: "byAsamblea", fields: ["asambleaID"], queryField: "titulosxJuntaByAsamblea") @auth(rules: [{allow: public}]) {
+type TituloxJunta @model @auth(rules: [{allow: public}]) {
   id: ID!
-  asambleaID: ID!
+  asambleaID: ID! @index(name: "byAsamblea", queryField: "titulosxJuntaByAsamblea")
   accionistaID: ID!
   tituloID: ID!
   desde: Int!
@@ -336,9 +336,9 @@ type TituloxJunta @model @key(name: "byAsamblea", fields: ["asambleaID"], queryF
   accionistaEstado: Int
 }
 
-type AccionistasxJunta @model @key(name: "byAsamblea", fields: ["asambleaID"], queryField: "accionistasxJuntaByAsamblea") @auth(rules: [{allow: public}]) {
+type AccionistasxJunta @model @auth(rules: [{allow: public}]) {
   id: ID!
-  asambleaID: ID!
+  asambleaID: ID! @index(name: "byAsamblea", queryField: "accionistasxJuntaByAsamblea")
   accionistaID: ID!
   identificacion: String!
   nombre: String!
@@ -368,8 +368,8 @@ type AccionistasxJunta @model @key(name: "byAsamblea", fields: ["asambleaID"], q
 
 
 
-type AccionistaArchive @model @key(name: "accionistaArchiveByFecha", fields: ["fecha", "estado"], queryField: "AccionistaArchiveByFecha") @auth(rules: [{allow: public}]) {
-  fecha: String!
+type AccionistaArchive @model @auth(rules: [{allow: public}]) {
+  fecha: String! @index(name: "accionistaArchiveByFecha", queryField: "AccionistaArchiveByFecha", sortKeyFields: ["estado"])
   id: ID!
   tipoIdentificacion: String!
   identificacion: String!
@@ -391,9 +391,9 @@ type AccionistaArchive @model @key(name: "accionistaArchiveByFecha", fields: ["f
  
 # Certificado de acciones emitido (PDF con QR). La página pública /verificar/<id> lo consulta por id (uuid aleatorio).
 # Guarda solo los datos que se muestran al verificar; la identificación va enmascarada.
-type Certificado @model @key(name: "byAccionista", fields: ["cer_accionista_id"], queryField: "certificadosByAccionista") @auth(rules: [{allow: public}]) {
+type Certificado @model @auth(rules: [{allow: public}]) {
   id: ID!
-  cer_accionista_id: String!
+  cer_accionista_id: String! @index(name: "byAccionista", queryField: "certificadosByAccionista")
   cer_nombre: String!
   cer_identificacion: String
   cer_acciones: Int!
