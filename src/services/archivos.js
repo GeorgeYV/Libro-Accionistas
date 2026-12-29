@@ -1,5 +1,5 @@
 import { Storage } from 'aws-amplify';
-import { uuid } from 'uuidv4';
+import { v4 as uuid } from 'uuid';
 import { motivoNoPdf, motivoTamano, tipoArchivo, nombreDescarga } from '../utils/archivos';
 
 const rechazar = (archivo, motivo) => new Error(`El documento "${archivo.name}" no se cargó porque ${motivo}.`);
