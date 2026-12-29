@@ -21,7 +21,7 @@ arreglo disponible.
 - Frontend en `aws-amplify` v6 + `@aws-amplify/ui-react` v6, configurado con `amplify_outputs.json`.
 - Backend Gen 2 (TypeScript en `amplify/`) generado con la herramienta oficial `amplify gen2-migration`, que mueve los
   recursos existentes (tablas, user pool, bucket) a las pilas Gen 2 sin copiar datos.
-- Librerías actualizadas: Node 20, `react-scripts` 5.0.1, `jspdf` 4 (+ `jspdf-autotable` compatible), `react-router-dom`
+- Librerías actualizadas: Node 24 LTS, `react-scripts` 5.0.1, `jspdf` 4 (+ `jspdf-autotable` compatible), `react-router-dom`
   5.3.x más reciente, `overrides` para dependencias internas de `exceljs`.
 - Scripts de `scripts/` siguen funcionando contra el backend Gen 2.
 
@@ -69,7 +69,7 @@ Su riesgo (preview) se controla ensayando en un entorno clon antes de `staging` 
 Se hace primero porque Amplify v6 funciona con Gen 1 y Gen 2, elimina las vulnerabilidades del navegador sin tocar AWS,
 y deja la Fase 2 limitada al backend.
 
-1. **Node 20** en desarrollo (y donde se compile el build). Amplify CLI `@aws-amplify/cli@^14.6.0`.
+1. **Node 24 LTS** en desarrollo (y donde se compile el build). Amplify CLI `@aws-amplify/cli@^14.6.0`.
 2. **`react-scripts` 5.0.1** (webpack 5; necesario para compilar Amplify v6). Ajustar lo que rompa el build (polyfills
    de Node que webpack 5 ya no incluye, avisos de ESLint 8).
 3. **`aws-amplify` v6 + `@aws-amplify/ui-react` v6**; quitar `@aws-amplify/ui-components`.
@@ -98,7 +98,7 @@ y deja la Fase 2 limitada al backend.
 Orden obligatorio: **clon de staging → staging → prod**. Cada comando que toque AWS se ejecuta solo con confirmación
 explícita del usuario en ese momento.
 
-1. **Preparación:** CLI 14.6+, Node 20, `cdk bootstrap` en la cuenta/región, permisos IAM de *stack refactor* (+ los
+1. **Preparación:** CLI 14.6+, Node 24 LTS, `cdk bootstrap` en la cuenta/región, permisos IAM de *stack refactor* (+ los
    de S3 y `dynamodb:UpdateTable` que pide la guía). Respaldo previo: exportación de DynamoDB (PITR o export a S3) de
    todas las tablas, exportación de usuarios/grupos de Cognito (sin contraseñas, como referencia) y versión del bucket.
 2. **Ensayo en clon:** `amplify env add` (p. ej. `gen2test`) clonado de `staging` + `amplify push`; cargar datos de
@@ -126,7 +126,7 @@ explícita del usuario en ese momento.
 
 - `package.json`, `src/index.js`, `src/App.js`, `src/components/header.js`, servicios y vistas que importan de
   `aws-amplify` (≈28 archivos), `src/graphql/*` (regenerado), `scripts/*.js`, `.gitignore` (`amplify_outputs.json`).
-- `CLAUDE.md`: stack (Amplify v6 / Gen 2, CRA 5, Node 20), comandos (`npx ampx sandbox`, `pipeline-deploy`), archivos
+- `CLAUDE.md`: stack (Amplify v6 / Gen 2, CRA 5, Node 24 LTS), comandos (`npx ampx sandbox`, `pipeline-deploy`), archivos
   generados/sensibles nuevos, cómo se llama al API.
 - Manual `src/ayuda/contenido.js` solo si cambia algo visible (pantalla de login).
 
@@ -143,7 +143,7 @@ explícita del usuario en ese momento.
 - **Hosting:** Amplify Hosting conectado a Git (configurado desde la consola, por eso no figura en `amplify-meta.json`).
   El backend Gen 2 se despliega con la misma app de Amplify Hosting: cada rama conectada construye backend +
   frontend y genera `amplify_outputs.json` en el build. Revisar/actualizar la configuración de build de la consola
-  (Node 20, comando de backend `npx ampx pipeline-deploy`).
+  (Node 24 LTS, comando de backend `npx ampx pipeline-deploy`).
 - **Ramas:** `develop` → `staging`, `main` → `prod`. Las ramas `gen2-<env>` que crea la herramienta son temporales:
   al terminar cada entorno, su contenido se integra en `develop` (staging) o `main` (prod) y la rama del entorno en
   Amplify Hosting vuelve a ser `develop`/`main`. El clon de ensayo usa su propia rama temporal.

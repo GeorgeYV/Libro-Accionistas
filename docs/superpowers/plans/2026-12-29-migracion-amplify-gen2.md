@@ -11,13 +11,13 @@ Fase 2 es un procedimiento operativo con `amplify gen2-migration`; cada comando 
 confirmarlo. La Fase 1 llega a `prod` junto con la Fase 2.
 
 **Tech Stack:** CRA 5 (`react-scripts` 5.0.1), React 17, MUI v4, `aws-amplify` v6, `@aws-amplify/ui-react` v6,
-Amplify Gen 2 (`@aws-amplify/backend`, `ampx`), Node 20, `jspdf` 4 + `jspdf-autotable` 5, `exceljs` 4.4.
+Amplify Gen 2 (`@aws-amplify/backend`, `ampx`), Node 24 LTS, `jspdf` 4 + `jspdf-autotable` 5, `exceljs` 4.4.
 
 **Spec:** `docs/superpowers/specs/2026-12-29-migracion-amplify-gen2-design.md`
 
 ## Global Constraints
 
-- Node 20 (`.nvmrc` = `20`); Amplify CLI `@aws-amplify/cli@^14.6.0`; `aws-amplify` ≥ 6.16.2; `@aws-amplify/ui-react` ^6.
+- Node 24 LTS (`.nvmrc` = `24`); Amplify CLI `@aws-amplify/cli@^14.6.0`; `aws-amplify` ≥ 6.16.2; `@aws-amplify/ui-react` ^6.
 - **Sin cambio de acceso al API:** todos los modelos `allow.publicApiKey()`; modo por defecto `apiKey` con
   `expiresInDays: 30`; modo adicional `iam`.
 - No cambiar campos, prefijos ni nombres de queries/índices (`accionistasxJuntaByAsamblea`,
@@ -50,19 +50,19 @@ Amplify Gen 2 (`@aws-amplify/backend`, `ampx`), Node 20, `jspdf` 4 + `jspdf-auto
 
 ## FASE 1 — Librerías y frontend v6 (backend Gen 1)
 
-### Task 1: Node 20 y CRA 5
+### Task 1: Node 24 LTS y CRA 5
 
 **Files:**
 - Create: `.nvmrc`
 - Modify: `package.json`, `package-lock.json`
 
-- [ ] **Step 1:** Crear `.nvmrc` con `20`; usar Node 20 localmente (`node -v` → `v20.x`).
+- [ ] **Step 1:** Crear `.nvmrc` con `24`; usar Node 24 LTS localmente (`node -v` → `v24.x`).
 - [ ] **Step 2:** `npm install --save-dev react-scripts@5.0.1`; mover `@testing-library/*` a `devDependencies`
   (versiones compatibles con React 17: `@testing-library/react@12`, `jest-dom@6`, `user-event@14`).
 - [ ] **Step 3:** `npm run build`. Expected: `Compiled successfully` (o solo warnings). Corregir lo que rompa webpack 5
   / ESLint 8 sin cambiar comportamiento.
 - [ ] **Step 4:** `npm test -- --watchAll=false`. Expected: todos los tests PASS (mismos que antes).
-- [ ] **Step 5:** Commit `Node 20 y react-scripts 5`.
+- [ ] **Step 5:** Commit `Node 24 LTS y react-scripts 5`.
 
 ### Task 2: Cliente GraphQL v6
 
@@ -189,8 +189,8 @@ Amplify Gen 2 (`@aws-amplify/backend`, `ampx`), Node 20, `jspdf` 4 + `jspdf-auto
 
 ### Task 7: Validación de Fase 1 en staging (Gen 1)
 
-- [ ] **Step 1 (usuario, consola Amplify Hosting):** en la app de Hosting, rama `develop`, fijar Node 20 en la
-  configuración de build (imagen/`nvm use 20`). Confirmar antes de cambiarlo.
+- [ ] **Step 1 (usuario, consola Amplify Hosting):** en la app de Hosting, rama `develop`, fijar Node 24 LTS en la
+  configuración de build (imagen/`nvm use 24`). Confirmar antes de cambiarlo.
 - [ ] **Step 2:** Push de `develop` (con confirmación) → build de Hosting OK.
 - [ ] **Step 3: Recorrido en staging**, por cada perfil (Administrador, BackOffice, Aprobador, Accionista) y un usuario
   sin grupo: login, recarga con sesión iniciada, cierre de sesión; ingreso + aprobación + anulación de una operación de
@@ -268,7 +268,7 @@ Amplify Gen 2 (`@aws-amplify/backend`, `ampx`), Node 20, `jspdf` 4 + `jspdf-auto
   - `amplify/auth/resource.ts`: `UserPoolName`/`IdentityPoolName` explícitos (los actuales); grupos
     `Administrador`, `BackOffice`, `Aprobador`, `Accionista`; sin registro público.
   - `amplify/storage/resource.ts`: acceso a `public/*` para usuarios autenticados (lectura, escritura, borrado).
-- [ ] **Step 7 (confirmar):** conectar la rama `gen2-gen2test` en Amplify Hosting (Node 20) y desplegar.
+- [ ] **Step 7 (confirmar):** conectar la rama `gen2-gen2test` en Amplify Hosting (Node 24 LTS) y desplegar.
 - [ ] **Step 8 (confirmar):** `amplify gen2-migration refactor --to <pila-raíz-gen2>`; descomentar `postRefactor()` en
   `amplify/backend.ts`; fijar `bucketName` existente; nuevo deploy.
 - [ ] **Step 9:** Task 13 (frontend a `amplify_outputs.json`) en esta rama, deploy.
@@ -305,7 +305,7 @@ Solo si `assess` lo exige. Se aplica por entorno, en el orden clon → staging �
 - [ ] **Step 2:** `npx ampx generate graphql-client-code --format modelgen`/`graphql-codegen --statement-target javascript --out src/graphql`
   (la opción vigente que produzca `queries.js`/`mutations.js`/`subscriptions.js` en JS); comprobar que los nombres
   exportados que importa el código siguen existiendo: `npm run build` OK.
-- [ ] **Step 3:** `CLAUDE.md`: stack (Amplify v6 / Gen 2, CRA 5, Node 20), comandos (`npx ampx sandbox`,
+- [ ] **Step 3:** `CLAUDE.md`: stack (Amplify v6 / Gen 2, CRA 5, Node 24 LTS), comandos (`npx ampx sandbox`,
   `npx ampx generate outputs`), archivos generados/sensibles (`amplify_outputs.json`, `amplify/` en TypeScript),
   renovación de la API key (vence a los 30 días; se renueva con un nuevo deploy), scripts usan `scripts/conexion.js`.
 - [ ] **Step 4:** Commit `Frontend configurado con amplify_outputs.json (Gen 2)`.
