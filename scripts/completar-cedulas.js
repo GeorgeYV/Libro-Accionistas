@@ -6,11 +6,11 @@
  *   node scripts/completar-cedulas.js            -> SIMULACIÓN: muestra qué cambiaría
  *   node scripts/completar-cedulas.js --aplicar  -> respalda los registros afectados y migra
  *
- * Usa el entorno de src/aws-exports.js (el que indique amplify/.config/local-env-info.json).
+ * Usa el entorno de amplify_outputs.json o, si no existe, src/aws-exports.js (ver conexion.js).
  */
 const fs = require('fs');
 const path = require('path');
-const https = require('https');
+const { gql, nombreEntorno } = require('./conexion');
 
 const RAIZ = path.join(__dirname, '..');
 const SISTEMA = ['createdAt', 'updatedAt', '__typename', '_version', '_deleted', '_lastChangedAt'];
@@ -85,31 +85,8 @@ module.exports = { planMigracion, cedulaValida };
 // ---- Ejecución ---------------------------------------------------------------------------------
 if (require.main === module) {
   const APLICAR = process.argv.includes('--aplicar');
-  const env = JSON.parse(fs.readFileSync(path.join(RAIZ, 'amplify/.config/local-env-info.json'), 'utf8')).envName;
-  const exportsTxt = fs.readFileSync(path.join(RAIZ, 'src/aws-exports.js'), 'utf8');
-  const leer = (clave) => (new RegExp(`"${clave}":\\s*"([^"]+)"`).exec(exportsTxt) || [])[1];
-  const ENDPOINT = leer('aws_appsync_graphqlEndpoint');
-  const API_KEY = leer('aws_appsync_apiKey');
+  const env = nombreEntorno();
 
-  const gql = (query, variables) => new Promise((resolve, reject) => {
-    const body = JSON.stringify({ query, variables });
-    const req = https.request(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-api-key': API_KEY, 'Content-Length': Buffer.byteLength(body) },
-    }, (res) => {
-      let datos = '';
-      res.on('data', (x) => { datos += x; });
-      res.on('end', () => {
-        try {
-          const j = JSON.parse(datos);
-          if (j.errors) reject(new Error(JSON.stringify(j.errors).slice(0, 400))); else resolve(j.data);
-        } catch (e) { reject(new Error(`Respuesta inválida del API: ${datos.slice(0, 200)}`)); }
-      });
-    });
-    req.on('error', reject);
-    req.write(body);
-    req.end();
-  });
   const base = (x) => (x.kind === 'NON_NULL' || x.kind === 'LIST' ? base(x.ofType) : x);
   let tipos = null;
   const camposDe = (tabla) => tipos.get(tabla).fields.filter((f) => ['SCALAR', 'ENUM'].includes(base(f.type).kind)).map((f) => f.name);

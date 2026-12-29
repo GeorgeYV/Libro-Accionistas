@@ -13,47 +13,23 @@
  *   Las que no existen en la plataforma (ex accionistas) se crean Inactivas con 0 acciones.
  * - Antes de cargar valida que, revirtiendo el Kárdex desde el libro actual, ningún accionista quede en negativo.
  *
- * Usa el entorno de src/aws-exports.js (el que indique amplify/.config/local-env-info.json).
+ * Usa el entorno de amplify_outputs.json o, si no existe, src/aws-exports.js (ver conexion.js).
  */
 const fs = require('fs');
 const path = require('path');
-const https = require('https');
 const ExcelJS = require('exceljs');
+const { gql, nombreEntorno } = require('./conexion');
 
 const APLICAR = process.argv.includes('--aplicar');
 const ARCHIVO = process.argv.slice(2).find((a) => !a.startsWith('--'));
 const RAIZ = path.join(__dirname, '..');
-const env = JSON.parse(fs.readFileSync(path.join(RAIZ, 'amplify/.config/local-env-info.json'), 'utf8')).envName;
-const exportsTxt = fs.readFileSync(path.join(RAIZ, 'src/aws-exports.js'), 'utf8');
-const leer = (clave) => (new RegExp(`"${clave}":\\s*"([^"]+)"`).exec(exportsTxt) || [])[1];
-const ENDPOINT = leer('aws_appsync_graphqlEndpoint');
-const API_KEY = leer('aws_appsync_apiKey');
+const env = nombreEntorno();
 
 const VALOR_NOMINAL = 0.04;
 const INGRESADOR = 'Carga histórica Kardex'; // = INGRESADOR_HISTORICO en src/services/aprobacion.js
 // Código de la Superintendencia (sociedades extranjeras) -> identificación en la plataforma (mismo nombre).
 const EQUIVALENCIAS = { 'SE-Q-00004360': '20563343193' };
 const TIPO_ID = { CEDULA: 0, RUC: 1, PASAPORTE: 2 };
-
-function gql(query, variables) {
-  const body = JSON.stringify({ query, variables });
-  return new Promise((resolve, reject) => {
-    const req = https.request(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-api-key': API_KEY, 'Content-Length': Buffer.byteLength(body) },
-    }, (res) => {
-      let datos = '';
-      res.on('data', (x) => { datos += x; });
-      res.on('end', () => {
-        const j = JSON.parse(datos);
-        if (j.errors) reject(new Error(JSON.stringify(j.errors).slice(0, 400))); else resolve(j.data);
-      });
-    });
-    req.on('error', reject);
-    req.write(body);
-    req.end();
-  });
-}
 
 async function listar(campo, campos, filter) {
   const items = [];

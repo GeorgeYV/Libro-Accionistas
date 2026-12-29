@@ -9,7 +9,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const https = require('https');
+const { gql } = require('./conexion');
 
 const APLICAR = process.argv.includes('--aplicar');
 const RAIZ = 'IDTituloPadreDeTodos';
@@ -59,37 +59,11 @@ const TITULO_FALTANTE = {
   totalEmitido: 107961408,
 };
 
-// ---- Cliente AppSync (API_KEY de src/aws-exports.js, no se imprime) -----------------------
-const config = fs.readFileSync(path.join(__dirname, '..', 'src', 'aws-exports.js'), 'utf8');
-const ENDPOINT = /"aws_appsync_graphqlEndpoint":\s*"([^"]+)"/.exec(config)[1];
-const API_KEY = /"aws_appsync_apiKey":\s*"([^"]+)"/.exec(config)[1];
-
-function graphql(query, variables) {
-  const body = JSON.stringify({ query, variables });
-  return new Promise((resolve, reject) => {
-    const req = https.request(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-api-key': API_KEY, 'Content-Length': Buffer.byteLength(body) },
-    }, (res) => {
-      let datos = '';
-      res.on('data', (c) => { datos += c; });
-      res.on('end', () => {
-        const json = JSON.parse(datos);
-        if (json.errors) reject(new Error(JSON.stringify(json.errors)));
-        else resolve(json.data);
-      });
-    });
-    req.on('error', reject);
-    req.write(body);
-    req.end();
-  });
-}
-
 async function listarTodos(campo, query, filter) {
   const items = [];
   let nextToken = null;
   do {
-    const data = await graphql(query, { filter, limit: 1000, nextToken });
+    const data = await gql(query, { filter, limit: 1000, nextToken });
     items.push(...data[campo].items);
     nextToken = data[campo].nextToken;
   } while (nextToken);
@@ -126,7 +100,7 @@ async function main() {
 
   // 1. Verificar títulos a ajustar y de control.
   for (const item of [...AJUSTES, ...VERIFICAR]) {
-    const t = (await graphql(Q.getTitulo, { id: item.id })).getTitulo;
+    const t = (await gql(Q.getTitulo, { id: item.id })).getTitulo;
     if (!t) { errores.push(`Título ${item.id} no existe.`); continue; }
     respaldo.titulos.push(t);
     const dif = diferencias(t, item.esperado);
@@ -134,10 +108,10 @@ async function main() {
   }
 
   // 2. Verificar título faltante.
-  const acc = (await graphql(Q.getAccionista, { id: TITULO_FALTANTE.accionista })).getAccionista;
+  const acc = (await gql(Q.getAccionista, { id: TITULO_FALTANTE.accionista })).getAccionista;
   const titulosAcc = await listarTodos('listTitulos', Q.listTitulos, { tit_accionista_id: { eq: TITULO_FALTANTE.accionista } });
-  const raiz = (await graphql(Q.getTitulo, { id: RAIZ })).getTitulo;
-  const parametro = (await graphql(Q.getParametro, { id: '1' })).getParametro;
+  const raiz = (await gql(Q.getTitulo, { id: RAIZ })).getTitulo;
+  const parametro = (await gql(Q.getParametro, { id: '1' })).getParametro;
   const ocupados = await listarTodos('listTitulos', Q.listTitulos, { tit_hasta: { ge: TITULO_FALTANTE.desde } });
   respaldo.accionista = acc;
   if (!acc) errores.push(`Accionista ${TITULO_FALTANTE.accionista} no existe.`);
@@ -152,11 +126,11 @@ async function main() {
   const enlacesRotos = [];
   console.log(`\nOperaciones del accionista ${TITULO_FALTANTE.accionista}:`);
   for (const ao of accOps) {
-    const op = (await graphql(Q.getOperacion, { id: ao.acc_ope_operacion_id })).getOperacion;
+    const op = (await gql(Q.getOperacion, { id: ao.acc_ope_operacion_id })).getOperacion;
     if (!op) continue;
     const tpos = await listarTodos('listTituloPorOperacions', Q.listTituloPorOperacions, { tit_ope_operacion_id: { eq: op.id } });
     for (const tpo of tpos) {
-      const existe = (await graphql(Q.getTitulo, { id: tpo.tit_ope_titulo_id })).getTitulo;
+      const existe = (await gql(Q.getTitulo, { id: tpo.tit_ope_titulo_id })).getTitulo;
       if (!existe) enlacesRotos.push({ op, tpo });
     }
     console.log(`  - ${op.ope_fecha} tipo ${op.ope_tipo} estado ${op.ope_estado} acciones ${op.ope_acciones} (${ao.acc_ope_detalle}), títulos enlazados: ${tpos.length}`);
@@ -191,10 +165,10 @@ async function main() {
   console.log(`Respaldo guardado en ${archivo}`);
 
   for (const a of AJUSTES) {
-    await graphql(Q.updateTitulo, { input: { id: a.id, ...a.nuevo } });
+    await gql(Q.updateTitulo, { input: { id: a.id, ...a.nuevo } });
     console.log(`  OK ${a.id}`);
   }
-  const creado = (await graphql(Q.createTitulo, {
+  const creado = (await gql(Q.createTitulo, {
     input: {
       tit_accionista_id: TITULO_FALTANTE.accionista,
       tit_estado: 1,
@@ -207,7 +181,7 @@ async function main() {
   })).createTitulo;
   console.log(`  OK título creado ${creado.id}`);
   if (reenlace.length === 1) {
-    await graphql(Q.updateTituloPorOperacion, { input: { id: reenlace[0].tpo.id, tit_ope_titulo_id: creado.id } });
+    await gql(Q.updateTituloPorOperacion, { input: { id: reenlace[0].tpo.id, tit_ope_titulo_id: creado.id } });
     console.log(`  OK operación ${reenlace[0].op.id} reenlazada`);
   }
   console.log('\nListo. Vuelva a ejecutar "Validar rangos" en Parámetros.');

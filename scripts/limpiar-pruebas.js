@@ -10,7 +10,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const https = require('https');
+const { gql, nombreEntorno } = require('./conexion');
 const { execFileSync } = require('child_process');
 
 const APLICAR = process.argv.includes('--aplicar');
@@ -29,36 +29,19 @@ const CONSERVAR = [
 ];
 
 // ---- Configuración y verificación de entorno ---------------------------------------------------
-const env = JSON.parse(fs.readFileSync(path.join(RAIZ, 'amplify/.config/local-env-info.json'), 'utf8')).envName;
-const exportsTxt = fs.readFileSync(path.join(RAIZ, 'src/aws-exports.js'), 'utf8');
-const leer = (clave) => (new RegExp(`"${clave}":\\s*"([^"]+)"`).exec(exportsTxt) || [])[1];
-const ENDPOINT = leer('aws_appsync_graphqlEndpoint');
-const API_KEY = leer('aws_appsync_apiKey');
-const BUCKET = leer('aws_user_files_s3_bucket');
-const REGION = leer('aws_user_files_s3_bucket_region');
-if (env !== 'staging' || !BUCKET || !BUCKET.endsWith('-staging')) {
-  console.error(`Abortado: el entorno local es "${env}" (bucket ${BUCKET}). Este script solo limpia staging.`);
+const env = nombreEntorno();
+if (env !== 'staging') {
+  console.error(`Abortado: el entorno local es "${env}". Este script solo limpia staging (Gen 1).`);
   process.exit(1);
 }
-
-function gql(query, variables) {
-  const body = JSON.stringify({ query, variables });
-  return new Promise((resolve, reject) => {
-    const req = https.request(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-api-key': API_KEY, 'Content-Length': Buffer.byteLength(body) },
-    }, (res) => {
-      let datos = '';
-      res.on('data', (x) => { datos += x; });
-      res.on('end', () => {
-        const j = JSON.parse(datos);
-        if (j.errors) reject(new Error(JSON.stringify(j.errors).slice(0, 400))); else resolve(j.data);
-      });
-    });
-    req.on('error', reject);
-    req.write(body);
-    req.end();
-  });
+// El bucket solo está en aws-exports.js (Gen 1).
+const exportsTxt = fs.readFileSync(path.join(RAIZ, 'src/aws-exports.js'), 'utf8');
+const leer = (clave) => (new RegExp(`"${clave}":\\s*"([^"]+)"`).exec(exportsTxt) || [])[1];
+const BUCKET = leer('aws_user_files_s3_bucket');
+const REGION = leer('aws_user_files_s3_bucket_region');
+if (!BUCKET || !BUCKET.endsWith('-staging')) {
+  console.error(`Abortado: el bucket ${BUCKET} no es de staging.`);
+  process.exit(1);
 }
 
 const aws = (...args) => execFileSync('aws', [...args, '--profile', PERFIL, '--region', REGION], { encoding: 'utf8', maxBuffer: 1 << 28 });

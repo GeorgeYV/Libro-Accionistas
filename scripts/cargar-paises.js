@@ -7,40 +7,16 @@
  *   node scripts/cargar-paises.js --aplicar  -> crea los países faltantes
  *   node scripts/cargar-paises.js --inactivar-sin-uso [--aplicar] -> deja activos solo los países usados en los datos
  *
- * Usa el entorno de src/aws-exports.js (el que indique amplify/.config/local-env-info.json).
+ * Usa el entorno de amplify_outputs.json o, si no existe, src/aws-exports.js (ver conexion.js).
  */
 const fs = require('fs');
 const path = require('path');
-const https = require('https');
+const { gql, nombreEntorno } = require('./conexion');
 
 const APLICAR = process.argv.includes('--aplicar');
 const RAIZ = path.join(__dirname, '..');
-const env = JSON.parse(fs.readFileSync(path.join(RAIZ, 'amplify/.config/local-env-info.json'), 'utf8')).envName;
-const exportsTxt = fs.readFileSync(path.join(RAIZ, 'src/aws-exports.js'), 'utf8');
-const leer = (clave) => (new RegExp(`"${clave}":\\s*"([^"]+)"`).exec(exportsTxt) || [])[1];
-const ENDPOINT = leer('aws_appsync_graphqlEndpoint');
-const API_KEY = leer('aws_appsync_apiKey');
+const env = nombreEntorno();
 const normal = (t) => String(t || '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-
-function gql(query, variables) {
-  const body = JSON.stringify({ query, variables });
-  return new Promise((resolve, reject) => {
-    const req = https.request(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-api-key': API_KEY, 'Content-Length': Buffer.byteLength(body) },
-    }, (res) => {
-      let datos = '';
-      res.on('data', (x) => { datos += x; });
-      res.on('end', () => {
-        const j = JSON.parse(datos);
-        if (j.errors) reject(new Error(JSON.stringify(j.errors).slice(0, 400))); else resolve(j.data);
-      });
-    });
-    req.on('error', reject);
-    req.write(body);
-    req.end();
-  });
-}
 
 async function todos(campo, campos) {
   const items = [];

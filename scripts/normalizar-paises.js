@@ -10,15 +10,11 @@
  */
 const fs = require('fs');
 const path = require('path');
-const https = require('https');
+const { gql, nombreEntorno } = require('./conexion');
 
 const APLICAR = process.argv.includes('--aplicar');
 const RAIZ = path.join(__dirname, '..');
-const env = JSON.parse(fs.readFileSync(path.join(RAIZ, 'amplify/.config/local-env-info.json'), 'utf8')).envName;
-const exportsTxt = fs.readFileSync(path.join(RAIZ, 'src/aws-exports.js'), 'utf8');
-const leer = (clave) => (new RegExp(`"${clave}":\\s*"([^"]+)"`).exec(exportsTxt) || [])[1];
-const ENDPOINT = leer('aws_appsync_graphqlEndpoint');
-const API_KEY = leer('aws_appsync_apiKey');
+const env = nombreEntorno();
 const normal = (t) => String(t || '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const PAISES = JSON.parse(fs.readFileSync(path.join(__dirname, 'datos', 'paises.json'), 'utf8'));
 const catalogo = new Map(PAISES.map(([n]) => [normal(n), n]));
@@ -31,26 +27,6 @@ const TABLAS = [
   { lista: 'listPersonaJuridicas', mutacion: 'updatePersonaJuridica', input: 'UpdatePersonaJuridicaInput', campos: ['pj_rl_nacionalidad'] },
   { lista: 'listConyuges', mutacion: 'updateConyuge', input: 'UpdateConyugeInput', campos: ['con_nacionalidad'] },
 ];
-
-function gql(query, variables) {
-  const body = JSON.stringify({ query, variables });
-  return new Promise((resolve, reject) => {
-    const req = https.request(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-api-key': API_KEY, 'Content-Length': Buffer.byteLength(body) },
-    }, (res) => {
-      let datos = '';
-      res.on('data', (x) => { datos += x; });
-      res.on('end', () => {
-        const j = JSON.parse(datos);
-        if (j.errors) reject(new Error(JSON.stringify(j.errors).slice(0, 400))); else resolve(j.data);
-      });
-    });
-    req.on('error', reject);
-    req.write(body);
-    req.end();
-  });
-}
 
 async function todos(campo, campos) {
   const items = [];
