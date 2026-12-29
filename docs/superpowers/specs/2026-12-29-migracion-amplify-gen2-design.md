@@ -101,7 +101,7 @@ explícita del usuario en ese momento.
 1. **Preparación:** CLI 14.6+, Node 24 LTS, `cdk bootstrap` en la cuenta/región, permisos IAM de *stack refactor* (+ los
    de S3 y `dynamodb:UpdateTable` que pide la guía). Respaldo previo: exportación de DynamoDB (PITR o export a S3) de
    todas las tablas, exportación de usuarios/grupos de Cognito (sin contraseñas, como referencia) y versión del bucket.
-2. **Ensayo en clon:** `amplify env add` (p. ej. `gen2test`) clonado de `staging` + `amplify push`; cargar datos de
+2. **Ensayo en clon:** `amplify env add` (p. ej. `ensayo`) clonado de `staging` + `amplify push`; cargar datos de
    prueba (ver "Datos del clon"). Ejecutar `amplify gen2-migration assess` y resolver lo que reporte. Si exige transformador v2, pasar
    `@key` → `@index` (y `queryField` → `queryField` equivalente) en Gen 1 primero, con `amplify push` y codegen, y
    verificar que los nombres de queries usados (`accionistasxJuntaByAsamblea`, `dividendosTitulosByAccionista`,

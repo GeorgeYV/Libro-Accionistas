@@ -214,14 +214,14 @@ Amplify Gen 2 (`@aws-amplify/backend`, `ampx`), Node 24 LTS, `jspdf` 4 + `jspdf-
     puro; incluye el título raíz `IDTituloPadreDeTodos` con `tit_hasta = acciones totales`, `Parametro` id `'1'` con
     `cantidadEmitida` igual, un accionista bloqueado (`acc_estado 3`) y uno persona jurídica; nombres claramente
     ficticios ("PRUEBA …") en MAYÚSCULAS.
-  - `validarEntornoPrueba(envName: string): void` — lanza si `envName` es `staging` o `prod` o no empieza por `gen2test`.
+  - `validarEntornoPrueba(envName: string): void` — lanza si `envName` es `staging` o `prod` o no empieza por `ensayo`.
   - CLI: `node scripts/generar-datos-prueba.js` simula; `--aplicar` crea los registros en el entorno de
     `amplify/.config/local-env-info.json` tras `validarEntornoPrueba`.
 
 - [ ] **Step 1: Tests que fallan** (`node scripts/generar-datos-prueba.test.js`): para `generarDatos({accionistas: 20, acciones: 10000})`:
   suma de `tit_acciones` de títulos activos de cada accionista = su `acc_cantidad_acciones`; suma total =
   `Parametro.cantidadEmitida` = raíz `tit_hasta` = 10000; rangos sin solaparse y `tit_hasta - tit_desde + 1 = tit_acciones`;
-  `validarEntornoPrueba('staging')` y `('prod')` lanzan, `('gen2test')` no.
+  `validarEntornoPrueba('staging')` y `('prod')` lanzan, `('ensayo')` no.
 - [ ] **Step 2:** Run → FAIL. **Step 3:** Implementar. **Step 4:** Run → OK.
 - [ ] **Step 5:** Commit `Script de datos de prueba para el entorno de ensayo`.
 
@@ -251,15 +251,15 @@ Amplify Gen 2 (`@aws-amplify/backend`, `ampx`), Node 24 LTS, `jspdf` 4 + `jspdf-
 - [ ] **Step 4 (confirmar, staging y prod):** activar PITR en todas las tablas del API; versionado del bucket;
   exportar lista de usuarios y grupos de Cognito (sin datos personales en el repo: guardar fuera de git).
 
-### Task 11: Ensayo completo en el clon `gen2test`
+### Task 11: Ensayo completo en el clon `ensayo`
 
-- [ ] **Step 1 (confirmar):** `amplify env checkout staging`, `amplify env add` → `gen2test`, `amplify push`.
-- [ ] **Step 2:** Crear usuarios de prueba en cada grupo del pool de `gen2test`;
+- [ ] **Step 1 (confirmar):** `amplify env checkout staging`, `amplify env add` → `ensayo`, `amplify push`.
+- [ ] **Step 2:** Crear usuarios de prueba en cada grupo del pool de `ensayo`;
   `node scripts/generar-datos-prueba.js --aplicar`; subir un par de documentos desde la app local (Gen 1, v6).
-- [ ] **Step 3:** `node scripts/contar-registros.js > scripts/respaldos/gen2test-antes.json` (ver Task 9).
-- [ ] **Step 4:** `amplify gen2-migration assess`. Si exige transformador v2 → hacer Task 12 en `gen2test` y volver.
+- [ ] **Step 3:** `node scripts/contar-registros.js > scripts/respaldos/ensayo-antes.json` (ver Task 9).
+- [ ] **Step 4:** `amplify gen2-migration assess`. Si exige transformador v2 → hacer Task 12 en `ensayo` y volver.
   Resolver cualquier otro bloqueo que reporte (documentarlo en este plan).
-- [ ] **Step 5 (confirmar):** `amplify gen2-migration lock`; `git checkout -b gen2-gen2test`; `amplify gen2-migration generate`.
+- [ ] **Step 5 (confirmar):** `amplify gen2-migration lock`; `git checkout -b gen2-ensayo`; `amplify gen2-migration generate`.
 - [ ] **Step 6: Ediciones manuales** en lo generado:
   - `amplify/data/resource.ts`: cada modelo `.authorization((allow) => [allow.publicApiKey()])`;
     `authorizationModes: { defaultAuthorizationMode: 'apiKey', apiKeyAuthorizationMode: { expiresInDays: 30 }, iamAuthorizationMode… }`
@@ -268,11 +268,11 @@ Amplify Gen 2 (`@aws-amplify/backend`, `ampx`), Node 24 LTS, `jspdf` 4 + `jspdf-
   - `amplify/auth/resource.ts`: `UserPoolName`/`IdentityPoolName` explícitos (los actuales); grupos
     `Administrador`, `BackOffice`, `Aprobador`, `Accionista`; sin registro público.
   - `amplify/storage/resource.ts`: acceso a `public/*` para usuarios autenticados (lectura, escritura, borrado).
-- [ ] **Step 7 (confirmar):** conectar la rama `gen2-gen2test` en Amplify Hosting (Node 24 LTS) y desplegar.
+- [ ] **Step 7 (confirmar):** conectar la rama `gen2-ensayo` en Amplify Hosting (Node 24 LTS) y desplegar.
 - [ ] **Step 8 (confirmar):** `amplify gen2-migration refactor --to <pila-raíz-gen2>`; descomentar `postRefactor()` en
   `amplify/backend.ts`; fijar `bucketName` existente; nuevo deploy.
 - [ ] **Step 9:** Task 13 (frontend a `amplify_outputs.json`) en esta rama, deploy.
-- [ ] **Step 10: Verificación:** `node scripts/contar-registros.js > scripts/respaldos/gen2test-despues.json` y `diff` → sin
+- [ ] **Step 10: Verificación:** `node scripts/contar-registros.js > scripts/respaldos/ensayo-despues.json` y `diff` → sin
   diferencias; mismos usuarios/grupos; recorrido de Task 7 Step 3 completo sobre la URL de la rama; documento subido
   antes del refactor se abre.
 - [ ] **Step 11:** Escribir en `docs/superpowers/plans/` (anexo `2026-12-29-migracion-amplify-gen2-ensayo.md`) cada
@@ -327,4 +327,4 @@ Solo si `assess` lo exige. Se aplica por entorno, en el orden clon → staging �
 - [ ] **Step 4:** Verificación: `diff` de conteos sin diferencias, invariantes `true`, recorrido de Task 7 Step 3.
 - [ ] **Step 5 (confirmar):** integrar `develop` → `main`; reconectar `main` en Hosting; desconectar `gen2-prod`.
 - [ ] **Step 6 (confirmar, días después y con prod estable):** `amplify gen2-migration retain` en cada entorno;
-  `amplify env remove gen2test` y borrar su rama. Comprobar que `npm audit --omit=dev` cumple la meta.
+  `amplify env remove ensayo` y borrar su rama. Comprobar que `npm audit --omit=dev` cumple la meta.

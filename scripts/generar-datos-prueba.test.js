@@ -36,7 +36,7 @@ assert.strictEqual(datos.Accionista.filter((a) => a.acc_estado === 3).length, 1)
 assert.strictEqual(datos.Accionista.filter((a) => a.acc_tipo_persona === 1).length, 1);
 assert.deepStrictEqual(generarDatos({ accionistas: 20, acciones: 10000 }), datos); // determinista
 
-['staging', 'prod', 'dev', 'gen2testprod', 'amplify_outputs-abc123', undefined].forEach((e) => assert.throws(() => validarEntornoPrueba(e), /gen2test/));
-assert.doesNotThrow(() => validarEntornoPrueba('gen2test'));
+['staging', 'prod', 'dev', 'ensayoprod', 'gen2test', 'amplify_outputs-abc123', undefined].forEach((e) => assert.throws(() => validarEntornoPrueba(e), /ensayo/));
+assert.doesNotThrow(() => validarEntornoPrueba('ensayo'));
 
 console.log('OK generar-datos-prueba');
