@@ -4,7 +4,7 @@
  *   node scripts/generar-datos-prueba.js            -> SIMULACIÓN: muestra qué crearía (no llama al API)
  *   node scripts/generar-datos-prueba.js --aplicar  -> crea los registros
  *
- * Solo corre si el entorno (ver conexion.js) empieza por "gen2test". El entorno debe estar vacío:
+ * Solo corre si el entorno (ver conexion.js) es exactamente "gen2test". El entorno debe estar vacío:
  * se crea primero Parametro id '1' y, si ya existe, el API lo rechaza y no se escribe nada más.
  */
 const { gql, nombreEntorno } = require('./conexion');
@@ -12,8 +12,8 @@ const { gql, nombreEntorno } = require('./conexion');
 const RAIZ = 'IDTituloPadreDeTodos';
 
 function validarEntornoPrueba(envName) {
-  if (!String(envName).startsWith('gen2test')) {
-    throw new Error(`Entorno "${envName}" no permitido: los datos de prueba solo se crean en entornos "gen2test*", nunca en staging ni prod.`);
+  if (envName !== 'gen2test') {
+    throw new Error(`Entorno "${envName}" no permitido: los datos de prueba solo se crean en el entorno "gen2test", nunca en staging ni prod.`);
   }
 }
 

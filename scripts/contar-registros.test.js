@@ -37,6 +37,10 @@ descuadrado.Accionista[0].acc_cantidad_acciones = 49;
 descuadrado.Accionista[1].acc_cantidad_acciones = 31; // el total sigue cuadrando
 assert.deepStrictEqual(resumen(descuadrado).invariantes, { ...todoBien, accionesTitulos: false });
 
+const huerfano = libro();
+huerfano.Titulo[4] = titulo('t4', 'x', 101, 110); // dueño que no existe
+assert.strictEqual(resumen(huerfano).invariantes.accionesTitulos, false);
+
 for (const romper of [
   (l) => { l.Titulo[0].tit_hasta = 101; },
   (l) => { l.Parametro[0].cantidadEmitida = 99; },

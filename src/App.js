@@ -121,15 +121,24 @@ function Principal() {
     setSesion(null);
     if (authStatus !== 'authenticated') return undefined;
     let vigente = true;
-    cargarSesion().then((s) => { if (vigente) setSesion(s); }).catch((err) => {
+    cargarSesion().then((s) => {
+      sessionStorage.removeItem('salidaForzada');
+      if (vigente) setSesion(s);
+    }).catch((err) => {
       if (!vigente) return;
       console.log('Error al cargar la sesión:', err.name);
       // Sin cerrar la sesión el Authenticator no vuelve a mostrar el formulario.
-      cerrarSesion().catch(() => {});
+      cerrarSesion().catch(() => {
+        // salir() recarga la página: la marca evita un bucle de recargas si el fallo persiste.
+        if (sessionStorage.getItem('salidaForzada')) return;
+        sessionStorage.setItem('salidaForzada', '1');
+        salir();
+      });
     });
     return () => { vigente = false; };
   }, [authStatus]);
 
+  if (authStatus === 'configuring') return <Cargando abierto mensaje="Cargando su sesión" />;
   if (authStatus !== 'authenticated') return <Ingreso />;
   if (!sesion) return <Cargando abierto mensaje="Cargando su sesión" />;
 

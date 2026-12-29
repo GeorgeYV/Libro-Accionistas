@@ -9,13 +9,14 @@ Idioma del proyecto: **español** (UI, nombres de variables, mensajes y commits)
 
 ## Stack real (no asumir otro)
 
-- **Create React App 4** (`react-scripts 4.0.3`) — sin Vite, sin TypeScript en `src/`.
+- **Create React App 5** (`react-scripts 5.0.1`) sobre **Node 24 LTS** (`.nvmrc`) — sin Vite, sin TypeScript en `src/`.
 - **React 17** + `ReactDOM.render`, componentes funcionales con hooks. **React Router v5** (`Switch`, `Route`, `Redirect`).
 - **Material-UI v4** (`@material-ui/core`, `@material-ui/lab`, `@material-ui/icons`) + `makeStyles`.
   `@mui/x-data-grid` v4 para tablas. **No** mezclar con MUI v5 (`@mui/material`) ni Tailwind.
-- **AWS Amplify v4**: Cognito (auth), AppSync GraphQL (datos, backend DynamoDB), S3 vía `Storage` (documentos de respaldo).
+- **aws-amplify v6** + **@aws-amplify/ui-react v6** (login): Cognito (auth), AppSync GraphQL (datos, backend DynamoDB), S3 (documentos de respaldo).
+  El backend sigue siendo **Amplify Gen 1**; la migración a Gen 2 está planificada en `docs/superpowers/plans/2026-12-29-migracion-amplify-gen2.md`.
 - Formularios: estado local con `useState`.
-- Documentos: `jspdf` + `jspdf-autotable` (certificados/títulos PDF), `exceljs` (exportaciones), `qrcode.react`.
+- Documentos: `jspdf` 4 + `jspdf-autotable` 5, usado como `autoTable(doc, …)` (certificados/títulos PDF), `exceljs` (exportaciones), `qrcode.react`.
 - Gráficos: `react-minimal-pie-chart` (quórum en asambleas).
 - No hay gestor de estado global: cada vista carga sus datos con `API.graphql` en `useEffect`.
 
@@ -26,6 +27,8 @@ npm start          # dev server en http://localhost:3000
 npm run build      # build de producción
 npm test           # Jest (react-scripts); actualmente no hay tests escritos
 ```
+
+Los scripts de `scripts/` se conectan al API mediante `scripts/conexion.js`; `contar-registros.js` valida conteos e invariantes.
 
 No existen scripts de lint/format ni `tsc`. El lint lo ejecuta CRA (`eslintConfig: react-app`) al compilar.
 Verificar cambios con `npm run build` (falla si hay errores de sintaxis/imports).
@@ -110,9 +113,9 @@ Prefijos de campos por entidad: `acc_` Accionista, `tit_` Titulo, `ope_` Operaci
 `motivoRechazo` en `blotter.jsx`.
 
 ### Ciclo de vida de una operación
-1. **Ingreso** (vista de la operación): crea `Operacion` con `ope_estado: 0`, `ope_ingresador = Auth.user.username`,
-   + `AccionistaOperacion` + `TituloPorOperacion`. Los documentos se suben a S3 con `Storage.put(uuid() + nombre)` y se
-   guarda la key en `ope_documento`. **Al ingresar no se mueven acciones.**
+1. **Ingreso** (vista de la operación): crea `Operacion` con `ope_estado: 0`, `ope_ingresador = nombreUsuario()` (`services/sesion.js`),
+   + `AccionistaOperacion` + `TituloPorOperacion`. Los documentos se suben a S3 con `subirArchivo` (`services/archivos.js`); en
+   `ope_documento` se guarda la key sin prefijo (el objeto queda en `public/<key>`). **Al ingresar no se mueven acciones.**
 2. **Aprobación** (`blotter.jsx`, perfil Aprobador): aquí se aplican los efectos — se parten títulos (se reduce el
    título origen y se crea uno hijo con `tit_padre`/`tit_nivel + 1` para el cesionario), se actualizan
    `acc_cantidad_acciones`, `acc_participacion` de todos los accionistas y `Parametro.cantidadEmitida` cuando cambia el capital.
@@ -191,7 +194,8 @@ aprobar/anular en `blotter.jsx`, documentos requeridos mostrados en el diálogo 
 
 - Seguir el patrón existente de la vista que se edita (MUI v4 `makeStyles`, `Snackbar` + `Alert` para feedback,
   `CircularProgress`/`LinearProgress` para carga). No introducir nuevas librerías de UI/estado sin pedirlo.
-- Llamadas al API: `await API.graphql({ query, variables })` o `graphqlOperation(...)`, importando de `../graphql/*`.
+- Llamadas al API: `await API.graphql({ query, variables })` con `API` de `services/cliente.js` (las vistas nunca importan de
+  `aws-amplify`) y las queries de `../graphql/*`.
   Siempre `await` (o `await Promise.all(...)`) en mutaciones que modifican acciones: hay código heredado que lanza
   `Promise.all` sin `await` (ej. `canje.jsx`) — no copiar ese patrón.
 - Listados: se usa `limit: 1000` sin paginar. Para datos que pueden crecer (operaciones, títulos, archivos históricos)

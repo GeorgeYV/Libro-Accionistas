@@ -5,6 +5,7 @@
  *   node scripts/contar-registros.js > antes.json
  */
 const { gql, nombreEntorno } = require('./conexion');
+// rangos.js es ESM: este require necesita Node >= 22.12 (require(esm)); .nvmrc fija la 24.
 const { ID_TITULO_RAIZ, validarTitulos } = require('../src/utils/rangos.js');
 
 // Modelo -> query list*. Va fija porque el esquema Gen 1 desaparece al migrar.
@@ -31,7 +32,7 @@ function resumen(datos) {
   return {
     conteos: Object.fromEntries(Object.entries(datos).map(([modelo, items]) => [modelo, items.length])),
     invariantes: {
-      accionesTitulos: !tipos.has('Accionista descuadrado'),
+      accionesTitulos: !tipos.has('Accionista descuadrado') && !tipos.has('Título huérfano'),
       totalEmitido: !!raiz && !!parametro && suma === raiz.tit_hasta && suma === parametro.cantidadEmitida,
       rangosSinSolape: !['Solape', 'Rango inconsistente', 'Rango vacío'].some((t) => tipos.has(t)),
     },
