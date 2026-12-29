@@ -13,7 +13,7 @@ import CloudUploadOutlinedIcon from '@material-ui/icons/CloudUploadOutlined';
 import DeleteIcon from '@material-ui/icons/Delete';
 import { PieChart } from 'react-minimal-pie-chart';
 import jsPDF from 'jspdf';
-import 'jspdf-autotable';
+import autoTable from 'jspdf-autotable';
 import logo from '../images/logoUNACEMmedMarco2.png';
 import { guardarFotoTitulos, obtenerFotoTitulos, enLotes } from '../services/fotoTitulos';
 import {
@@ -284,7 +284,7 @@ export default function Asambleas() {
   // ---- PDF ------------------------------------------------------------------------------------
   const pdfListado = () => {
     const doc = nuevoPdf('Listado de Accionistas para Asamblea', asambleaSeleccionada);
-    doc.autoTable({
+    autoTable(doc, {
       theme: 'plain',
       startY: 70,
       head: [['Código', 'Nombre', 'Identificacion', 'Acciones', 'Participación', 'Capital', 'Representante', 'Presente']],
@@ -324,7 +324,7 @@ export default function Asambleas() {
   const pdfVotaciones = () => {
     const doc = nuevoPdf('Votaciones de Asamblea', asambleaSeleccionada);
     doc.setFontSize(8);
-    doc.autoTable({
+    autoTable(doc, {
       theme: 'plain',
       startY: 70,
       head: [['Nombre', ...temas.map((n) => `Tema ${n}`)]],
