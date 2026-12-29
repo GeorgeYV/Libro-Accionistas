@@ -116,7 +116,7 @@ const SECCIONES = [
       'Abra + Accionista → Persona natural, o Editar desde Accionistas.',
       'Complete los campos obligatorios: identificación (cédula o pasaporte), primer nombre y apellido paterno.',
       'Seleccione la nacionalidad y el país de residencia del catálogo: se usan para calcular la retención de dividendos.',
-      'Cédula: solo números. Pasaporte: letras y números. Nombres y apellidos: solo letras.',
+      'Cédula: exactamente 10 números (incluya el 0 inicial). Pasaporte: letras y números. Nombres y apellidos: solo letras.',
       'Nombres, direcciones, banco y teléfonos se guardan siempre en MAYÚSCULAS con tildes y Ñ, sin símbolos sobrantes.',
       'Si es casado o vive en unión de hecho, los datos del cónyuge (identificación, nombres y nacionalidad) son obligatorios; con otro estado civil no se piden.',
       'Use Agregar heredero para registrar a los herederos (identificación y nombre): son los que aparecen en la posesión efectiva.',

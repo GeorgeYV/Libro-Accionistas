@@ -1,5 +1,5 @@
 import {
-  combinarAccionistas, separar, buscarAccionistas, planHerederos, limpiarIdentificacion, problemaIdentificacion, limpiarNombre, problemaNombre,
+  combinarAccionistas, separar, buscarAccionistas, planHerederos, idsDeUsuario, limpiarIdentificacion, problemaIdentificacion, limpiarNombre, problemaNombre,
 } from './accionistas';
 
 const accionistas = [
@@ -71,6 +71,9 @@ test('identificación: cédula y RUC solo números, pasaporte letras y números'
   expect(problemaIdentificacion('A123', 2)).toBe('');
   expect(problemaIdentificacion('A-123', 2)).toMatch(/letras y números/);
   expect(problemaIdentificacion('', 0)).toBe('');
+  expect(problemaIdentificacion('170123456', 0)).toMatch(/10 dígitos/); // cédula de 9 dígitos
+  expect(problemaIdentificacion('0170123456', 0)).toBe('');
+  expect(problemaIdentificacion('17012345678', 0)).toMatch(/10 dígitos/);
   expect(limpiarIdentificacion('1790-0123A45001', 1)).toBe('1790012345001');
   expect(problemaIdentificacion('17900A', 1)).toMatch(/RUC solo admite números/);
 });
@@ -87,4 +90,11 @@ test('planHerederos normaliza el nombre y actualiza herederos con nombre antiguo
     [{ her_identificacion: '111', her_nombre: 'ana pÃ©rez' }, { her_identificacion: '222', her_nombre: ' luis  muñoz ' }]);
   expect(plan.actualizar).toEqual([{ id: 'H1', her_nombre: 'ANA PÉREZ' }]);
   expect(plan.crear).toEqual([{ her_identificacion: '222', her_nombre: 'LUIS MUÑOZ' }]);
+});
+
+test('idsDeUsuario: un usuario de 9 dígitos también busca la cédula con 0 inicial', () => {
+  expect(idsDeUsuario('170123456')).toEqual(['170123456', '0170123456']);
+  expect(idsDeUsuario('0170123456')).toEqual(['0170123456']);
+  expect(idsDeUsuario('1790012345001')).toEqual(['1790012345001']);
+  expect(idsDeUsuario('PS0823127')).toEqual(['PS0823127']);
 });

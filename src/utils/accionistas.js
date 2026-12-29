@@ -92,10 +92,16 @@ export const limpiarNombre = (valor) => String(valor).replace(new RegExp(`[^${LE
 export function problemaIdentificacion(valor, tipo) {
   const v = String(valor == null ? '' : valor).trim();
   if (!v) return '';
-  if (soloNumeros(tipo)) return /^[0-9]+$/.test(v) ? '' : `${Number(tipo) === 1 ? 'El RUC' : 'La cédula'} solo admite números`;
+  if (soloNumeros(tipo) && !/^[0-9]+$/.test(v)) return `${Number(tipo) === 1 ? 'El RUC' : 'La cédula'} solo admite números`;
+  if (Number(tipo) === 0 && v.length !== 10) return 'La cédula debe tener 10 dígitos (si empieza por 0, incluya el 0)';
+  if (soloNumeros(tipo)) return '';
   return /^[A-Za-z0-9]+$/.test(v) ? '' : 'El pasaporte solo admite letras y números';
 }
 export function problemaNombre(valor) {
   const v = String(valor == null ? '' : valor).trim();
   return !v || new RegExp(`^[${LETRAS}]+( [${LETRAS}]+)*$`).test(v) ? '' : 'Solo se admiten letras';
 }
+
+// Identificaciones a buscar para un usuario de Cognito (su username es la identificación). Usuarios creados con la
+// cédula sin el 0 inicial (9 dígitos) también se buscan con él, porque el accionista se guarda con 10 dígitos.
+export const idsDeUsuario = (usuario) => (/^\d{9}$/.test(usuario) ? [usuario, `0${usuario}`] : [usuario]);

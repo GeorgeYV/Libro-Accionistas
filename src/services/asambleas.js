@@ -5,6 +5,7 @@ import {
 } from '../graphql/mutations';
 import { listarTodos } from './listarTodos';
 import { votosIniciales } from '../utils/asambleas';
+import { idsDeUsuario } from '../utils/accionistas';
 
 const CAMPOS_REGISTRO = `id asambleaID accionistaID identificacion nombre acciones estado presente horaLlegada
   representanteNombre representanteDocumento representanteDI
@@ -76,18 +77,28 @@ export async function eliminarRegistro(id) {
 
 export { subirArchivo, abrirArchivo } from './archivos';
 
+// Ficha del accionista de un usuario: su username es la identificación (con respaldo para cédulas sin el 0 inicial).
+async function accionistaDeUsuario(usuario) {
+  for (const id of idsDeUsuario(usuario)) {
+    const accionista = (await API.graphql({ query: getAccionista, variables: { id } })).data.getAccionista;
+    if (accionista) return accionista;
+  }
+  return null;
+}
+
 // Dashboard del accionista: su ficha, parámetros y las convocatorias abiertas con su registro (si existe).
-export async function cargarDashboardAccionista(id) {
+export async function cargarDashboardAccionista(usuario) {
   const [accionista, parametro, convocatorias] = await Promise.all([
-    API.graphql({ query: getAccionista, variables: { id } }),
+    accionistaDeUsuario(usuario),
     API.graphql({ query: getParametro, variables: { id: '1' } }),
     listarTodos(listAsambleas, 'listAsambleas', { filter: { estado: { eq: 'Convocatoria' } } }),
   ]);
+  const id = accionista ? accionista.id : null;
   const asambleas = await Promise.all(convocatorias.map(async (asamblea) => ({
     ...asamblea,
-    registro: (await cargarRegistros(asamblea.id)).find((r) => r.accionistaID === id) || null,
+    registro: id ? (await cargarRegistros(asamblea.id)).find((r) => r.accionistaID === id) || null : null,
   })));
-  return { accionista: accionista.data.getAccionista, parametro: parametro.data.getParametro, asambleas };
+  return { accionista, parametro: parametro.data.getParametro, asambleas };
 }
 
 // Pre-registro del accionista en una convocatoria (con representante opcional). No lo marca presente.
