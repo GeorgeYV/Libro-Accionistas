@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Storage } from 'aws-amplify';
 import {
   Grid, Typography, Button, Chip, TextField, FormControl, Box, Tabs, Tab, IconButton, Checkbox, InputLabel, Select,
   MenuItem, Dialog, DialogActions, DialogContent, DialogTitle, Snackbar, Divider, Paper,
@@ -20,6 +19,7 @@ import { guardarFotoTitulos, obtenerFotoTitulos, enLotes } from '../services/fot
 import {
   cargarInicio, cargarRegistros, crearAsamblea, actualizarAsamblea, guardarRegistro, eliminarRegistro, subirArchivo, abrirArchivo,
 } from '../services/asambleas';
+import { eliminarArchivo } from '../services/archivos';
 import {
   unirListaAsistencia, filtrarPorNombre, TEMAS, asambleaCerrada, temasDe, resumenQuorum, conteoVotos,
 } from '../utils/asambleas';
@@ -236,7 +236,7 @@ export default function Asambleas() {
   };
   const verDocumento = (nombre) => ejecutar(() => abrirArchivo(nombre));
   const quitarDocumento = (campo) => () => ejecutar(async () => {
-    await Storage.remove(asambleaSeleccionada[campo]);
+    await eliminarArchivo(asambleaSeleccionada[campo]);
     await cambiarAsamblea({ [campo]: '' });
   });
   const subirAFormulario = (guardar) => (e) => {
