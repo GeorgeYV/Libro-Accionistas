@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Auth } from 'aws-amplify';
+import { nombreUsuario } from '../services/sesion';
 import { API } from '../services/cliente';
 import {
   Paper, Grid, Typography, TextField, Button, Snackbar, Avatar, Box, Divider, InputAdornment,
@@ -90,7 +90,7 @@ export default function AumentoCapital() {
   const solicitar = () => ejecutar(async () => {
     if (!accionista) throw new Error('Seleccione el beneficiario.');
     await solicitarAumentoCapital({
-      accionista, acciones, valorNominal: parametro.valorNominal, documento, usuario: Auth.user ? Auth.user.username : '',
+      accionista, acciones, valorNominal: parametro.valorNominal, documento, usuario: nombreUsuario(),
     });
     setAccionista(null);
     setCantidad('');

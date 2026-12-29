@@ -8,10 +8,10 @@ import MenuIcon from '@material-ui/icons/Menu';
 import AccountCircle from '@material-ui/icons/AccountCircle';
 import ArrowDropDownIcon from '@material-ui/icons/ArrowDropDown';
 import HelpOutlineIcon from '@material-ui/icons/HelpOutline';
-import { AmplifySignOut } from '@aws-amplify/ui-react';
 import logo from '../images/Unacem2.png';
 import { OPERACIONES, ALTAS, AYUDA, etiquetaRuta } from './navegacion';
 import { seccionDeRuta } from '../ayuda/contenido';
+import { cerrarSesion } from '../services/sesion';
 
 const drawerWidth = 240;
 const CESION = OPERACIONES[0];
@@ -112,7 +112,7 @@ export default function Header({ acceso, usuario, conMenu, open, handleDrawer })
             anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }} transformOrigin={{ vertical: 'top', horizontal: 'right' }}>
             <MenuItem disabled><Typography variant="caption">{usuario}</Typography></MenuItem>
             <Divider />
-            <MenuItem disableRipple><AmplifySignOut buttonText="Cerrar sesión" /></MenuItem>
+            <MenuItem onClick={cerrarSesion}>Cerrar sesión</MenuItem>
           </Menu>
         </div>
       </Toolbar>

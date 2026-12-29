@@ -1,7 +1,7 @@
 // Pantalla compartida para solicitar una operación sobre todos los títulos de un accionista
 // (bloqueo, desbloqueo, canje). Queda pendiente de aprobación en el blotter.
 import React, { useState, useEffect } from 'react';
-import { Auth } from 'aws-amplify';
+import { nombreUsuario } from '../services/sesion';
 import {
   Paper, Grid, Typography, TextField, Button, Snackbar, Avatar, Box, Chip, Divider,
   Stepper, Step, StepLabel,
@@ -90,7 +90,7 @@ export default function OperacionTitulos({ config }) {
       throw new Error(`${accionista.acc_nombre_completo} ya tiene una solicitud de ${config.detalle.toLowerCase()} pendiente de aprobación.`);
     }
     await solicitarOperacion({
-      tipo: config.tipo, detalle: config.detalle, accionista, titulos, documento, usuario: Auth.user ? Auth.user.username : '',
+      tipo: config.tipo, detalle: config.detalle, accionista, titulos, documento, usuario: nombreUsuario(),
     });
     setAccionista(null);
     setTitulos([]);

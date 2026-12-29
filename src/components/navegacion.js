@@ -21,9 +21,7 @@ import HelpOutlineIcon from '@material-ui/icons/HelpOutline';
 
 // Primer grupo Cognito del usuario autenticado (o null si no tiene).
 export function perfilDe(usuario) {
-  const sesion = usuario && usuario.signInUserSession;
-  const grupos = sesion && sesion.accessToken && sesion.accessToken.payload['cognito:groups'];
-  return (grupos && grupos[0]) || null;
+  return usuario?.grupos?.[0] || null;
 }
 
 export const SECCIONES = {

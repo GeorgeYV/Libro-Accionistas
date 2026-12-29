@@ -1,14 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import { AmplifyAuthContainer, AmplifyAuthenticator, AmplifySignIn, AmplifySignOut } from '@aws-amplify/ui-react';
-import { AuthState, onAuthUIStateChange } from '@aws-amplify/ui-components';
+import { Authenticator, useAuthenticator, translations } from '@aws-amplify/ui-react';
+import '@aws-amplify/ui-react/styles.css';
+import { I18n } from 'aws-amplify/utils';
 import { Switch, Route, Redirect, useLocation } from 'react-router-dom';
-import { Box, Paper, Typography } from '@material-ui/core';
+import { Box, Button, Paper, Typography } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
 import logo from './images/logoUNACEMmedMarco2.png';
 import './components/estilosCustomAmplify.css';
 
 import Layout from './components/layout';
 import { perfilDe, accesoDe } from './components/navegacion';
+import Cargando from './components/cargando';
+import { cargarSesion, cerrarSesion } from './services/sesion';
 import Accionistas from './views/accionistas';
 import Cesion from './views/cesion';
 import Operaciones from './views/blotter';
@@ -51,6 +54,16 @@ const VISTAS = {
   '/ayuda': Ayuda,
 };
 
+I18n.putVocabularies(translations);
+I18n.putVocabularies({ es: { 'Sign in': 'Iniciar Sesión', 'Enter your Username': 'Escriba su nombre de usuario' } });
+I18n.setLanguage('es');
+
+const COMPONENTES_INGRESO = {
+  SignIn: {
+    Header: () => <Typography variant="h6" align="center" style={{ paddingTop: 24 }}>Ingreso al Libro de Accionistas</Typography>,
+  },
+};
+
 const PARRAFOS = [
   'Bienvenidos a la plataforma de representación de acciones en formato tokenizado de UNACEM ECUADOR S.A. Sus acciones permanecen en estatus desmaterializado, conforme lo indica la Ley de Modernización a la Ley de Compañías.',
   'El sistema al que usted está accediendo es una tecnología de registro o archivo de información virtual tokenizada, los datos se encuentran en bloques organizados cronológicamente, la información es distribuida, encriptada y verificable en tiempo real.',
@@ -79,11 +92,7 @@ function Ingreso() {
         {PARRAFOS.map((p) => <Typography key={p.slice(0, 20)} variant="body1" component="p">{p}</Typography>)}
         <Typography className={classes.lema}>¡Continuamos construyendo oportunidades juntos!</Typography>
       </div>
-      <AmplifyAuthContainer>
-        <AmplifyAuthenticator>
-          <AmplifySignIn hideSignUp="true" slot="sign-in" headerText="Ingreso al Libro de Accionistas" submitButtonText="Iniciar Sesión" />
-        </AmplifyAuthenticator>
-      </AmplifyAuthContainer>
+      <Authenticator hideSignUp components={COMPONENTES_INGRESO} />
     </div>
   );
 }
@@ -97,37 +106,53 @@ function SinPerfil() {
       <Typography variant="body2" color="textSecondary" paragraph>
         Su usuario no tiene un perfil habilitado en el Libro de Accionistas. Comuníquese con la administración.
       </Typography>
-      <Box display="flex" justifyContent="center"><AmplifySignOut buttonText="Cerrar sesión" /></Box>
+      <Box display="flex" justifyContent="center">
+        <Button variant="contained" color="primary" onClick={cerrarSesion}>Cerrar sesión</Button>
+      </Box>
     </Paper>
   );
 }
 
-export default function App() {
-  const { pathname } = useLocation();
-  const [authState, setAuthState] = useState();
-  const [usuario, setUsuario] = useState();
+function Principal() {
+  const { authStatus } = useAuthenticator((c) => [c.authStatus]);
+  const [sesion, setSesion] = useState(null);
 
-  useEffect(() => onAuthUIStateChange((estado, datos) => {
-    setAuthState(estado);
-    setUsuario(datos);
-  }), []);
+  useEffect(() => {
+    if (authStatus !== 'authenticated') { setSesion(null); return; }
+    cargarSesion().then(setSesion).catch((err) => {
+      console.log('Error al cargar la sesión:', err.name);
+      // Sin cerrar la sesión el Authenticator no vuelve a mostrar el formulario.
+      cerrarSesion().catch(() => {});
+    });
+  }, [authStatus]);
 
-  // Verificación pública de certificados (QR): no pasa por el inicio de sesión.
-  const publica = /^\/verificar\/([^/]+)\/?$/.exec(pathname);
-  if (publica) return <Verificacion id={publica[1]} />;
+  if (authStatus !== 'authenticated') return <Ingreso />;
+  if (!sesion) return <Cargando abierto mensaje="Cargando su sesión" />;
 
-  if (authState !== AuthState.SignedIn || !usuario) return <Ingreso />;
-
-  const perfil = perfilDe(usuario);
+  const perfil = perfilDe(sesion);
   const acceso = accesoDe(perfil);
   if (!acceso) return <SinPerfil />;
 
   return (
-    <Layout perfil={perfil} usuario={usuario.username}>
+    <Layout perfil={perfil} usuario={sesion.username}>
       <Switch>
         {acceso.rutas.map((path) => <Route key={path} path={path} component={VISTAS[path]} />)}
         <Redirect to={acceso.inicio} />
       </Switch>
     </Layout>
+  );
+}
+
+export default function App() {
+  const { pathname } = useLocation();
+
+  // Verificación pública de certificados (QR): no pasa por el inicio de sesión.
+  const publica = /^\/verificar\/([^/]+)\/?$/.exec(pathname);
+  if (publica) return <Verificacion id={publica[1]} />;
+
+  return (
+    <Authenticator.Provider>
+      <Principal />
+    </Authenticator.Provider>
   );
 }

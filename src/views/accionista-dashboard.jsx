@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Auth } from 'aws-amplify';
+import { nombreUsuario } from '../services/sesion';
 import {
   Grid, Paper, Typography, Button, TextField, Chip, CircularProgress, Snackbar,
   Dialog, DialogActions, DialogContent, DialogTitle,
@@ -60,7 +60,7 @@ export default function AccionistaDashboard() {
   const [imprimiendo, setImprimiendo] = useState(false);
   const [descargando, setDescargando] = useState(false);
 
-  const usuario = Auth.user ? Auth.user.username : null;
+  const usuario = nombreUsuario();
 
   // Solo descarga: los modelos se suben y reemplazan en Parámetros.
   async function descargarModelo(clave) {

@@ -1,11 +1,12 @@
 import { perfilDe, accesoDe, etiquetaRuta, ACCESO, OPERACIONES } from './navegacion';
 
-const usuario = (grupos) => ({ signInUserSession: { accessToken: { payload: grupos ? { 'cognito:groups': grupos } : {} } } });
+const usuario = (grupos) => ({ username: 'ana', grupos });
 
 test('perfilDe toma el primer grupo y tolera usuarios sin grupos', () => {
   expect(perfilDe(usuario(['Aprobador', 'Otro']))).toBe('Aprobador');
-  expect(perfilDe(usuario(null))).toBeNull();
+  expect(perfilDe(usuario([]))).toBeNull();
   expect(perfilDe({})).toBeNull();
+  expect(perfilDe(null)).toBeNull();
   expect(accesoDe('Desconocido')).toBeNull();
 });
 

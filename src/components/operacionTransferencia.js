@@ -1,7 +1,7 @@
 // Pantalla compartida para solicitar una transferencia de acciones entre accionistas (cesión, donación, testamento).
 // Queda pendiente; el blotter la aprueba moviendo los títulos (o dividiendo uno si es parcial).
 import React, { useState, useEffect, useMemo } from 'react';
-import { Auth } from 'aws-amplify';
+import { nombreUsuario } from '../services/sesion';
 import {
   Paper, Grid, Typography, TextField, Button, Snackbar, Avatar, Box, Chip, Checkbox, IconButton,
   Table, TableHead, TableBody, TableRow, TableCell, Stepper, Step, StepLabel,
@@ -127,7 +127,7 @@ export default function OperacionTransferencia({ config }) {
       titulos: elegidos.map((x) => x.titulo),
       acciones: validacion.total,
       documento: documentos.join('&'),
-      usuario: Auth.user ? Auth.user.username : '',
+      usuario: nombreUsuario(),
     });
     setCedente(null);
     setCesionario(null);

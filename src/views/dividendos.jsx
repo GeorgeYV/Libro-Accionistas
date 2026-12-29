@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Auth } from 'aws-amplify';
+import { nombreUsuario } from '../services/sesion';
 import { API } from '../services/cliente';
 import { Grid, Button, IconButton, Snackbar } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
@@ -163,7 +163,7 @@ export default function Dividendos() {
           setMensaje({ tipo: 'success', texto: 'Se registró correctamente el reparto.' });
           cargar();
         }}
-        usuario={Auth.user ? Auth.user.username : ''}
+        usuario={nombreUsuario()}
         cantidadEmitida={parametros.cantidadEmitida}
         sbu={parametros.baseImponible}
         reglas={parametros.reglasRetencion}

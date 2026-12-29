@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Auth } from 'aws-amplify';
+import { nombreUsuario } from '../services/sesion';
 import {
   Paper, Grid, Typography, Button, Chip, IconButton, TextField, Tabs, Tab, Badge, Box, Divider, Snackbar,
   Dialog, DialogTitle, DialogContent, DialogActions, MenuItem, InputAdornment,
@@ -73,7 +73,7 @@ export default function Operaciones() {
   const [confirmar, setConfirmar] = useState(null); // 'aprobar' | 'anular' | 'rechazar' | 'reenviar'
   const [cargando, setCargando] = useState(true);
   const [mensaje, setMensaje] = useState(null); // { tipo, texto }
-  const usuario = Auth.user ? Auth.user.username : '';
+  const usuario = nombreUsuario();
 
   async function ejecutar(fn) {
     setCargando(true);

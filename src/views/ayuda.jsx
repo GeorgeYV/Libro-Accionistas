@@ -1,6 +1,6 @@
 import React, { useMemo, useEffect, useRef } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
-import { Auth } from 'aws-amplify';
+import { usuarioSesion } from '../services/sesion';
 import {
   Paper, Grid, Typography, TextField, InputAdornment, List, ListItem, ListItemText, ListSubheader, Chip, Button, Divider,
   Table, TableHead, TableBody, TableRow, TableCell, TableContainer, MenuItem, Avatar, Box,
@@ -154,7 +154,7 @@ export default function Ayuda() {
   const classes = useStyles();
   const history = useHistory();
   const { hash, search } = useLocation();
-  const perfilUsuario = perfilDe(Auth.user);
+  const perfilUsuario = perfilDe(usuarioSesion());
   const acceso = accesoDe(perfilUsuario) || { rutas: [] };
   const esAdmin = perfilUsuario === 'Administrador';
   const params = new URLSearchParams(search);

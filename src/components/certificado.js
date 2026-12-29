@@ -2,7 +2,7 @@
 // Cada impresión registra un Certificado; el QR lleva a la página pública /verificar/<id>.
 import React from 'react';
 import ReactDOM from 'react-dom';
-import { Auth } from 'aws-amplify';
+import { nombreUsuario } from '../services/sesion';
 import jsPDF from 'jspdf';
 import { QRCodeCanvas } from 'qrcode.react';
 import fondoUnacem from '../images/FondoCertificado.png';
@@ -27,7 +27,7 @@ async function imagenQR(valor) {
 }
 
 export async function exportarCertificado(accionista, parametro) {
-  const id = await emitirCertificado(accionista, parametro, Auth.user ? Auth.user.username : '');
+  const id = await emitirCertificado(accionista, parametro, nombreUsuario());
   const url = urlVerificacion(id);
   const qr = await imagenQR(url);
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Auth } from 'aws-amplify';
+import { nombreUsuario } from '../services/sesion';
 import {
   Paper, Grid, Typography, TextField, Button, Snackbar, Avatar, Box, Chip, IconButton, Radio,
   Table, TableHead, TableBody, TableRow, TableCell, Stepper, Step, StepLabel,
@@ -112,7 +112,7 @@ export default function PosesionEfectiva() {
       titulo,
       reparto: herederos.map((h, i) => ({ heredero: h, acciones: numeros[i] })),
       documento: documentos.join('&'),
-      usuario: Auth.user ? Auth.user.username : '',
+      usuario: nombreUsuario(),
     });
     elegirCausante(null);
     setDocumentos(DOCUMENTOS.map(() => ''));
