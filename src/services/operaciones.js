@@ -1,4 +1,4 @@
-import { API } from 'aws-amplify';
+import { API } from './cliente';
 import {
   listAccionistas, listTitulos, listAccionistaOperacions, listTituloPorOperacions, getOperacion, listHerederos, getAccionista,
   getPersonaNatural, getPersonaJuridica,

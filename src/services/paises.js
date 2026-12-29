@@ -1,5 +1,5 @@
 // Catálogo de países (tabla Pais). Se guarda el NOMBRE del país en los accionistas, igual que antes.
-import { API } from 'aws-amplify';
+import { API } from './cliente';
 import { listarTodos } from './listarTodos';
 
 // Lista usada antes del catálogo: respaldo si el catálogo está vacío o no carga.

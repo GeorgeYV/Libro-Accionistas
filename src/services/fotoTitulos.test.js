@@ -1,7 +1,7 @@
-import { API } from 'aws-amplify';
+import { API } from './cliente';
 import { guardarFotoTitulos } from './fotoTitulos';
 
-jest.mock('aws-amplify', () => ({ API: { graphql: jest.fn() } }));
+jest.mock('./cliente', () => ({ API: { graphql: jest.fn() } }));
 
 const respuestas = {
   ListTitulos: {

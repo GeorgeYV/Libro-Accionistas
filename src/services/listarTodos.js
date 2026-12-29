@@ -1,4 +1,4 @@
-import { API } from 'aws-amplify';
+import { API } from './cliente';
 
 // Recorre todas las páginas de una query list* de AppSync (sin el tope de `limit: 1000`).
 // campo: nombre del campo de la respuesta, p. ej. 'listTitulos'.

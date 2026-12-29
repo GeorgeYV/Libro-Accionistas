@@ -1,4 +1,4 @@
-import { API } from 'aws-amplify';
+import { API } from './cliente';
 import { getConyuge, listHerederos } from '../graphql/queries';
 import {
   createAccionista, updateAccionista, createPersonaNatural, updatePersonaNatural, createConyuge, updateConyuge,

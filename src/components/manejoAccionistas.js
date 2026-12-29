@@ -4,7 +4,7 @@ import {
   getPersonaJuridica,
   getPersonaNatural
 } from '../graphql/queries';
-import { API } from 'aws-amplify';
+import { API } from '../services/cliente';
 import { estadoAlGuardarFicha } from '../utils/operaciones';
 async function validarIdentificacionExiste(idAccionista) {
   var apiData = await API.graphql({ query: getAccionista, variables: { id: idAccionista } });

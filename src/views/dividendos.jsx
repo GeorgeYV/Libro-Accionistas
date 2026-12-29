@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Auth, API } from 'aws-amplify';
+import { Auth } from 'aws-amplify';
+import { API } from '../services/cliente';
 import { Grid, Button, IconButton, Snackbar } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
 import { DataGrid } from '@mui/x-data-grid';

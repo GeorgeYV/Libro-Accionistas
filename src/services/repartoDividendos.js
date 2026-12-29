@@ -1,4 +1,4 @@
-import { API } from 'aws-amplify';
+import { API } from './cliente';
 import {
   listAsambleas, listAccionistas, listDividendoNuevos, listDetalleDividendos, listDividendosTitulos, getDetalleDividendo, getParametro, listTitulos,
 } from '../graphql/queries';

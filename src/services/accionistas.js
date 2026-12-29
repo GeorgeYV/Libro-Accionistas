@@ -1,4 +1,4 @@
-import { API } from 'aws-amplify';
+import { API } from './cliente';
 import { listAccionistas, listPersonaNaturals, listPersonaJuridicas, listTitulos, getParametro, getConyuge } from '../graphql/queries';
 import { listarTodos } from './listarTodos';
 import { combinarAccionistas } from '../utils/accionistas';

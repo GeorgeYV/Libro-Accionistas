@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Button, Typography } from '@material-ui/core';
 import MuiAlert from '@material-ui/lab/Alert';
 import { DataGrid, GridToolbarContainer, GridToolbarExport } from '@mui/x-data-grid';
-import { API } from 'aws-amplify';
+import { API } from '../services/cliente';
 import { listTitulos, listAccionistas, getParametro } from '../graphql/queries';
 import { listarTodos } from '../services/listarTodos';
 import { validarTitulos } from '../utils/rangos';

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { API } from 'aws-amplify';
+import { API } from '../services/cliente';
 import {
   Paper, Grid, Button, TextField, Snackbar, Typography, Box, InputAdornment, IconButton,
 } from '@material-ui/core';

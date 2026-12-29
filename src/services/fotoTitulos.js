@@ -1,4 +1,4 @@
-import { API } from 'aws-amplify';
+import { API } from './cliente';
 import { listTitulos, listAccionistas, titulosxJuntaByAsamblea } from '../graphql/queries';
 import { createTituloxJunta, deleteTituloxJunta } from '../graphql/mutations';
 import { listarTodos } from './listarTodos';

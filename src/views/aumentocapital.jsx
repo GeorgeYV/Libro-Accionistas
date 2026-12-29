@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { API, Auth } from 'aws-amplify';
+import { Auth } from 'aws-amplify';
+import { API } from '../services/cliente';
 import {
   Paper, Grid, Typography, TextField, Button, Snackbar, Avatar, Box, Divider, InputAdornment,
   Stepper, Step, StepLabel,

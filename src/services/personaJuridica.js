@@ -1,4 +1,4 @@
-import { API } from 'aws-amplify';
+import { API } from './cliente';
 import { createAccionista, updateAccionista, createPersonaJuridica, updatePersonaJuridica } from '../graphql/mutations';
 import { validarCampos, devolverSoloAccionista, devolverSoloPersonaJuridica } from '../components/manejoAccionistas';
 

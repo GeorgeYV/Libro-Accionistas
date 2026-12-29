@@ -1,4 +1,4 @@
-import { API } from 'aws-amplify';
+import { API } from './cliente';
 import { listAsambleas, listAccionistas, getAccionista, getParametro } from '../graphql/queries';
 import {
   createAsamblea, updateAsamblea, createAccionistasxJunta, updateAccionistasxJunta, deleteAccionistasxJunta,

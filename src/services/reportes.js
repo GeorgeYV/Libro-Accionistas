@@ -1,6 +1,6 @@
 // Datos y exportación a Excel de los reportes. Todo es de solo lectura.
 import ExcelJS from 'exceljs';
-import { API } from 'aws-amplify';
+import { API } from './cliente';
 import { listOperacions, listAccionistaOperacions, getParametro } from '../graphql/queries';
 import { listarTodos } from './listarTodos';
 import { cargarAccionistas } from './accionistas';

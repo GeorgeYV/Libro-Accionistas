@@ -1,7 +1,7 @@
 // Aprobación, rechazo y anulación de operaciones (blotter). Cada función valida antes de escribir y lanza un
 // Error con un mensaje claro si no se puede aplicar. Devuelven { aviso } cuando la operación se aplicó pero algo
 // secundario (dividendos) no se pudo actualizar.
-import { API } from 'aws-amplify';
+import { API } from './cliente';
 import {
   listOperacions, listTituloPorOperacions, listAccionistaOperacions, listAccionistas, getAccionista, getTitulo, getParametro, listTitulos,
 } from '../graphql/queries';

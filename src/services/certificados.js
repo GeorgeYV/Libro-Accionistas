@@ -1,5 +1,5 @@
 // Certificados de acciones: emisión, verificación pública por id e invalidación al cambiar las acciones.
-import { API } from 'aws-amplify';
+import { API } from './cliente';
 import { listarTodos } from './listarTodos';
 import { enLotes } from './fotoTitulos';
 import { fechaOperacion } from './operaciones';
