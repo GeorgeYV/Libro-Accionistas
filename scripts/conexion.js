@@ -11,7 +11,10 @@ function leerConexion(raiz) {
   const exportaciones = path.join(raiz, 'src', 'aws-exports.js');
   let conexion;
   if (fs.existsSync(salidas)) {
-    const { data = {} } = JSON.parse(fs.readFileSync(salidas, 'utf8'));
+    let data;
+    try {
+      ({ data = {} } = JSON.parse(fs.readFileSync(salidas, 'utf8')));
+    } catch (e) { throw new Error('amplify_outputs.json no es JSON válido'); } // el error original cita el contenido
     conexion = { endpoint: data.url, apiKey: data.api_key, origen: 'amplify_outputs.json' };
   } else if (fs.existsSync(exportaciones)) {
     const texto = fs.readFileSync(exportaciones, 'utf8');
@@ -26,7 +29,9 @@ function leerConexion(raiz) {
 
 // Nombre del entorno para mensajes y respaldos. Solo Gen 1 lo tiene: con Gen 2 no se usa el local-env-info antiguo.
 function nombreEntorno(raiz = RAIZ) {
-  if (leerConexion(raiz).origen !== 'aws-exports.js') return 'amplify_outputs';
+  const { origen, endpoint } = leerConexion(raiz);
+  // La primera etiqueta del host distingue un backend Gen 2 de otro; con '-' sirve en nombres de archivo.
+  if (origen !== 'aws-exports.js') return `amplify_outputs-${new URL(endpoint).hostname.split('.')[0]}`;
   return JSON.parse(fs.readFileSync(path.join(raiz, 'amplify/.config/local-env-info.json'), 'utf8')).envName;
 }
 

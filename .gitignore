@@ -46,3 +46,8 @@ amplifytools.xcconfig
 
 # Respaldos de scripts de corrección (datos de accionistas)
 scripts/respaldos/
+
+# Configuración de Amplify Gen 2 (contiene la API key)
+amplify_outputs.json
+src/amplify_outputs.json
+.amplify/

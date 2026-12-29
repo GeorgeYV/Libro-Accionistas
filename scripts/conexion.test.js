@@ -22,7 +22,10 @@ try {
   // Con ambos gana Gen 2, y el entorno Gen 1 local ya no describe el destino.
   escribir('amplify_outputs.json', '{"data":{"url":"https://gen2/graphql","api_key":"clave2"}}');
   assert.deepStrictEqual(leerConexion(raiz), { endpoint: 'https://gen2/graphql', apiKey: 'clave2', origen: 'amplify_outputs.json' });
-  assert.strictEqual(nombreEntorno(raiz), 'amplify_outputs');
+  assert.strictEqual(nombreEntorno(raiz), 'amplify_outputs-gen2');
+
+  escribir('amplify_outputs.json', '{"data":{"api_key":"secreto"');
+  assert.throws(() => leerConexion(raiz), (e) => e.message === 'amplify_outputs.json no es JSON válido' && !e.message.includes('secreto'));
 
   // Un archivo sin datos de API no debe llegar a una petición.
   escribir('amplify_outputs.json', '{}');

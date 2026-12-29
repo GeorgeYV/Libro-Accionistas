@@ -9,7 +9,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { gql } = require('./conexion');
+const { gql, nombreEntorno } = require('./conexion');
 
 const APLICAR = process.argv.includes('--aplicar');
 const RAIZ = 'IDTituloPadreDeTodos';
@@ -94,7 +94,7 @@ function diferencias(actual, esperado) {
 }
 
 async function main() {
-  console.log(APLICAR ? '=== MODO APLICAR: se escribirán cambios ===' : '=== SIMULACIÓN: no se escribe nada ===');
+  console.log(`Entorno: ${nombreEntorno()} · ${APLICAR ? 'APLICAR' : 'SIMULACIÓN'}\n`);
   const errores = [];
   const respaldo = { fecha: new Date().toISOString(), titulos: [], accionista: null };
 
