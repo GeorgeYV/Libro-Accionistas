@@ -395,7 +395,7 @@ export const listDividendosTitulos = /* GraphQL */ `
 `;
 export const dividendosTitulosByAccionista = /* GraphQL */ `
   query DividendosTitulosByAccionista(
-    $div_tit_accionista_id: String
+    $div_tit_accionista_id: String!
     $sortDirection: ModelSortDirection
     $filter: ModelDividendosTitulosFilterInput
     $limit: Int
@@ -1114,7 +1114,7 @@ export const listTituloxJuntas = /* GraphQL */ `
 `;
 export const titulosxJuntaByAsamblea = /* GraphQL */ `
   query TitulosxJuntaByAsamblea(
-    $asambleaID: ID
+    $asambleaID: ID!
     $sortDirection: ModelSortDirection
     $filter: ModelTituloxJuntaFilterInput
     $limit: Int
@@ -1232,7 +1232,7 @@ export const listAccionistasxJuntas = /* GraphQL */ `
 `;
 export const accionistasxJuntaByAsamblea = /* GraphQL */ `
   query AccionistasxJuntaByAsamblea(
-    $asambleaID: ID
+    $asambleaID: ID!
     $sortDirection: ModelSortDirection
     $filter: ModelAccionistasxJuntaFilterInput
     $limit: Int
@@ -1348,7 +1348,7 @@ export const listAccionistaArchives = /* GraphQL */ `
 `;
 export const AccionistaArchiveByFecha = /* GraphQL */ `
   query AccionistaArchiveByFecha(
-    $fecha: String
+    $fecha: String!
     $estado: ModelStringKeyConditionInput
     $sortDirection: ModelSortDirection
     $filter: ModelAccionistaArchiveFilterInput
@@ -1440,7 +1440,7 @@ export const listCertificados = /* GraphQL */ `
 `;
 export const certificadosByAccionista = /* GraphQL */ `
   query CertificadosByAccionista(
-    $cer_accionista_id: String
+    $cer_accionista_id: String!
     $sortDirection: ModelSortDirection
     $filter: ModelCertificadoFilterInput
     $limit: Int

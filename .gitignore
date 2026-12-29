@@ -51,3 +51,4 @@ scripts/respaldos/
 amplify_outputs.json
 src/amplify_outputs.json
 .amplify/
+src/ui-components/

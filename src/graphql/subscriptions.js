@@ -2,8 +2,10 @@
 // this is an auto generated file. This will be overwritten
 
 export const onCreateAumentoCapital = /* GraphQL */ `
-  subscription OnCreateAumentoCapital {
-    onCreateAumentoCapital {
+  subscription OnCreateAumentoCapital(
+    $filter: ModelSubscriptionAumentoCapitalFilterInput
+  ) {
+    onCreateAumentoCapital(filter: $filter) {
       id
       aum_cap_valor_nominal
       aum_cap_capital
@@ -14,8 +16,10 @@ export const onCreateAumentoCapital = /* GraphQL */ `
   }
 `;
 export const onUpdateAumentoCapital = /* GraphQL */ `
-  subscription OnUpdateAumentoCapital {
-    onUpdateAumentoCapital {
+  subscription OnUpdateAumentoCapital(
+    $filter: ModelSubscriptionAumentoCapitalFilterInput
+  ) {
+    onUpdateAumentoCapital(filter: $filter) {
       id
       aum_cap_valor_nominal
       aum_cap_capital
@@ -26,8 +30,10 @@ export const onUpdateAumentoCapital = /* GraphQL */ `
   }
 `;
 export const onDeleteAumentoCapital = /* GraphQL */ `
-  subscription OnDeleteAumentoCapital {
-    onDeleteAumentoCapital {
+  subscription OnDeleteAumentoCapital(
+    $filter: ModelSubscriptionAumentoCapitalFilterInput
+  ) {
+    onDeleteAumentoCapital(filter: $filter) {
       id
       aum_cap_valor_nominal
       aum_cap_capital
@@ -38,8 +44,10 @@ export const onDeleteAumentoCapital = /* GraphQL */ `
   }
 `;
 export const onCreateAccionistaOperacion = /* GraphQL */ `
-  subscription OnCreateAccionistaOperacion {
-    onCreateAccionistaOperacion {
+  subscription OnCreateAccionistaOperacion(
+    $filter: ModelSubscriptionAccionistaOperacionFilterInput
+  ) {
+    onCreateAccionistaOperacion(filter: $filter) {
       id
       acc_ope_detalle
       acc_ope_operacion_id
@@ -51,8 +59,10 @@ export const onCreateAccionistaOperacion = /* GraphQL */ `
   }
 `;
 export const onUpdateAccionistaOperacion = /* GraphQL */ `
-  subscription OnUpdateAccionistaOperacion {
-    onUpdateAccionistaOperacion {
+  subscription OnUpdateAccionistaOperacion(
+    $filter: ModelSubscriptionAccionistaOperacionFilterInput
+  ) {
+    onUpdateAccionistaOperacion(filter: $filter) {
       id
       acc_ope_detalle
       acc_ope_operacion_id
@@ -64,8 +74,10 @@ export const onUpdateAccionistaOperacion = /* GraphQL */ `
   }
 `;
 export const onDeleteAccionistaOperacion = /* GraphQL */ `
-  subscription OnDeleteAccionistaOperacion {
-    onDeleteAccionistaOperacion {
+  subscription OnDeleteAccionistaOperacion(
+    $filter: ModelSubscriptionAccionistaOperacionFilterInput
+  ) {
+    onDeleteAccionistaOperacion(filter: $filter) {
       id
       acc_ope_detalle
       acc_ope_operacion_id
@@ -77,8 +89,10 @@ export const onDeleteAccionistaOperacion = /* GraphQL */ `
   }
 `;
 export const onCreateTituloPorOperacion = /* GraphQL */ `
-  subscription OnCreateTituloPorOperacion {
-    onCreateTituloPorOperacion {
+  subscription OnCreateTituloPorOperacion(
+    $filter: ModelSubscriptionTituloPorOperacionFilterInput
+  ) {
+    onCreateTituloPorOperacion(filter: $filter) {
       id
       tit_ope_acciones
       tit_ope_titulo_id
@@ -90,8 +104,10 @@ export const onCreateTituloPorOperacion = /* GraphQL */ `
   }
 `;
 export const onUpdateTituloPorOperacion = /* GraphQL */ `
-  subscription OnUpdateTituloPorOperacion {
-    onUpdateTituloPorOperacion {
+  subscription OnUpdateTituloPorOperacion(
+    $filter: ModelSubscriptionTituloPorOperacionFilterInput
+  ) {
+    onUpdateTituloPorOperacion(filter: $filter) {
       id
       tit_ope_acciones
       tit_ope_titulo_id
@@ -103,8 +119,10 @@ export const onUpdateTituloPorOperacion = /* GraphQL */ `
   }
 `;
 export const onDeleteTituloPorOperacion = /* GraphQL */ `
-  subscription OnDeleteTituloPorOperacion {
-    onDeleteTituloPorOperacion {
+  subscription OnDeleteTituloPorOperacion(
+    $filter: ModelSubscriptionTituloPorOperacionFilterInput
+  ) {
+    onDeleteTituloPorOperacion(filter: $filter) {
       id
       tit_ope_acciones
       tit_ope_titulo_id
@@ -116,8 +134,10 @@ export const onDeleteTituloPorOperacion = /* GraphQL */ `
   }
 `;
 export const onCreateOperacion = /* GraphQL */ `
-  subscription OnCreateOperacion {
-    onCreateOperacion {
+  subscription OnCreateOperacion(
+    $filter: ModelSubscriptionOperacionFilterInput
+  ) {
+    onCreateOperacion(filter: $filter) {
       id
       ope_fecha
       ope_tipo
@@ -137,8 +157,10 @@ export const onCreateOperacion = /* GraphQL */ `
   }
 `;
 export const onUpdateOperacion = /* GraphQL */ `
-  subscription OnUpdateOperacion {
-    onUpdateOperacion {
+  subscription OnUpdateOperacion(
+    $filter: ModelSubscriptionOperacionFilterInput
+  ) {
+    onUpdateOperacion(filter: $filter) {
       id
       ope_fecha
       ope_tipo
@@ -158,8 +180,10 @@ export const onUpdateOperacion = /* GraphQL */ `
   }
 `;
 export const onDeleteOperacion = /* GraphQL */ `
-  subscription OnDeleteOperacion {
-    onDeleteOperacion {
+  subscription OnDeleteOperacion(
+    $filter: ModelSubscriptionOperacionFilterInput
+  ) {
+    onDeleteOperacion(filter: $filter) {
       id
       ope_fecha
       ope_tipo
@@ -179,8 +203,8 @@ export const onDeleteOperacion = /* GraphQL */ `
   }
 `;
 export const onCreateTitulo = /* GraphQL */ `
-  subscription OnCreateTitulo {
-    onCreateTitulo {
+  subscription OnCreateTitulo($filter: ModelSubscriptionTituloFilterInput) {
+    onCreateTitulo(filter: $filter) {
       id
       tit_acciones
       tit_estado
@@ -196,8 +220,8 @@ export const onCreateTitulo = /* GraphQL */ `
   }
 `;
 export const onUpdateTitulo = /* GraphQL */ `
-  subscription OnUpdateTitulo {
-    onUpdateTitulo {
+  subscription OnUpdateTitulo($filter: ModelSubscriptionTituloFilterInput) {
+    onUpdateTitulo(filter: $filter) {
       id
       tit_acciones
       tit_estado
@@ -213,8 +237,8 @@ export const onUpdateTitulo = /* GraphQL */ `
   }
 `;
 export const onDeleteTitulo = /* GraphQL */ `
-  subscription OnDeleteTitulo {
-    onDeleteTitulo {
+  subscription OnDeleteTitulo($filter: ModelSubscriptionTituloFilterInput) {
+    onDeleteTitulo(filter: $filter) {
       id
       tit_acciones
       tit_estado
@@ -230,8 +254,10 @@ export const onDeleteTitulo = /* GraphQL */ `
   }
 `;
 export const onCreatePersonaNatural = /* GraphQL */ `
-  subscription OnCreatePersonaNatural {
-    onCreatePersonaNatural {
+  subscription OnCreatePersonaNatural(
+    $filter: ModelSubscriptionPersonaNaturalFilterInput
+  ) {
+    onCreatePersonaNatural(filter: $filter) {
       id
       pn_primer_nombre
       pn_segundo_nombre
@@ -246,8 +272,10 @@ export const onCreatePersonaNatural = /* GraphQL */ `
   }
 `;
 export const onUpdatePersonaNatural = /* GraphQL */ `
-  subscription OnUpdatePersonaNatural {
-    onUpdatePersonaNatural {
+  subscription OnUpdatePersonaNatural(
+    $filter: ModelSubscriptionPersonaNaturalFilterInput
+  ) {
+    onUpdatePersonaNatural(filter: $filter) {
       id
       pn_primer_nombre
       pn_segundo_nombre
@@ -262,8 +290,10 @@ export const onUpdatePersonaNatural = /* GraphQL */ `
   }
 `;
 export const onDeletePersonaNatural = /* GraphQL */ `
-  subscription OnDeletePersonaNatural {
-    onDeletePersonaNatural {
+  subscription OnDeletePersonaNatural(
+    $filter: ModelSubscriptionPersonaNaturalFilterInput
+  ) {
+    onDeletePersonaNatural(filter: $filter) {
       id
       pn_primer_nombre
       pn_segundo_nombre
@@ -278,8 +308,10 @@ export const onDeletePersonaNatural = /* GraphQL */ `
   }
 `;
 export const onCreatePersonaJuridica = /* GraphQL */ `
-  subscription OnCreatePersonaJuridica {
-    onCreatePersonaJuridica {
+  subscription OnCreatePersonaJuridica(
+    $filter: ModelSubscriptionPersonaJuridicaFilterInput
+  ) {
+    onCreatePersonaJuridica(filter: $filter) {
       id
       pj_rl_tipo_identificacion
       pj_razon_social
@@ -296,8 +328,10 @@ export const onCreatePersonaJuridica = /* GraphQL */ `
   }
 `;
 export const onUpdatePersonaJuridica = /* GraphQL */ `
-  subscription OnUpdatePersonaJuridica {
-    onUpdatePersonaJuridica {
+  subscription OnUpdatePersonaJuridica(
+    $filter: ModelSubscriptionPersonaJuridicaFilterInput
+  ) {
+    onUpdatePersonaJuridica(filter: $filter) {
       id
       pj_rl_tipo_identificacion
       pj_razon_social
@@ -314,8 +348,10 @@ export const onUpdatePersonaJuridica = /* GraphQL */ `
   }
 `;
 export const onDeletePersonaJuridica = /* GraphQL */ `
-  subscription OnDeletePersonaJuridica {
-    onDeletePersonaJuridica {
+  subscription OnDeletePersonaJuridica(
+    $filter: ModelSubscriptionPersonaJuridicaFilterInput
+  ) {
+    onDeletePersonaJuridica(filter: $filter) {
       id
       pj_rl_tipo_identificacion
       pj_razon_social
@@ -332,8 +368,8 @@ export const onDeletePersonaJuridica = /* GraphQL */ `
   }
 `;
 export const onCreateConyuge = /* GraphQL */ `
-  subscription OnCreateConyuge {
-    onCreateConyuge {
+  subscription OnCreateConyuge($filter: ModelSubscriptionConyugeFilterInput) {
+    onCreateConyuge(filter: $filter) {
       id
       con_tipo_identificacion
       con_identificacion
@@ -347,8 +383,8 @@ export const onCreateConyuge = /* GraphQL */ `
   }
 `;
 export const onUpdateConyuge = /* GraphQL */ `
-  subscription OnUpdateConyuge {
-    onUpdateConyuge {
+  subscription OnUpdateConyuge($filter: ModelSubscriptionConyugeFilterInput) {
+    onUpdateConyuge(filter: $filter) {
       id
       con_tipo_identificacion
       con_identificacion
@@ -362,8 +398,8 @@ export const onUpdateConyuge = /* GraphQL */ `
   }
 `;
 export const onDeleteConyuge = /* GraphQL */ `
-  subscription OnDeleteConyuge {
-    onDeleteConyuge {
+  subscription OnDeleteConyuge($filter: ModelSubscriptionConyugeFilterInput) {
+    onDeleteConyuge(filter: $filter) {
       id
       con_tipo_identificacion
       con_identificacion
@@ -377,8 +413,10 @@ export const onDeleteConyuge = /* GraphQL */ `
   }
 `;
 export const onCreateDividendosTitulos = /* GraphQL */ `
-  subscription OnCreateDividendosTitulos {
-    onCreateDividendosTitulos {
+  subscription OnCreateDividendosTitulos(
+    $filter: ModelSubscriptionDividendosTitulosFilterInput
+  ) {
+    onCreateDividendosTitulos(filter: $filter) {
       id
       div_tit_participacion
       div_tit_dividendo
@@ -404,8 +442,10 @@ export const onCreateDividendosTitulos = /* GraphQL */ `
   }
 `;
 export const onUpdateDividendosTitulos = /* GraphQL */ `
-  subscription OnUpdateDividendosTitulos {
-    onUpdateDividendosTitulos {
+  subscription OnUpdateDividendosTitulos(
+    $filter: ModelSubscriptionDividendosTitulosFilterInput
+  ) {
+    onUpdateDividendosTitulos(filter: $filter) {
       id
       div_tit_participacion
       div_tit_dividendo
@@ -431,8 +471,10 @@ export const onUpdateDividendosTitulos = /* GraphQL */ `
   }
 `;
 export const onDeleteDividendosTitulos = /* GraphQL */ `
-  subscription OnDeleteDividendosTitulos {
-    onDeleteDividendosTitulos {
+  subscription OnDeleteDividendosTitulos(
+    $filter: ModelSubscriptionDividendosTitulosFilterInput
+  ) {
+    onDeleteDividendosTitulos(filter: $filter) {
       id
       div_tit_participacion
       div_tit_dividendo
@@ -458,8 +500,10 @@ export const onDeleteDividendosTitulos = /* GraphQL */ `
   }
 `;
 export const onCreateDetalleDividendo = /* GraphQL */ `
-  subscription OnCreateDetalleDividendo {
-    onCreateDetalleDividendo {
+  subscription OnCreateDetalleDividendo(
+    $filter: ModelSubscriptionDetalleDividendoFilterInput
+  ) {
+    onCreateDetalleDividendo(filter: $filter) {
       id
       ddiv_usuario
       ddiv_secuencial
@@ -483,8 +527,10 @@ export const onCreateDetalleDividendo = /* GraphQL */ `
   }
 `;
 export const onUpdateDetalleDividendo = /* GraphQL */ `
-  subscription OnUpdateDetalleDividendo {
-    onUpdateDetalleDividendo {
+  subscription OnUpdateDetalleDividendo(
+    $filter: ModelSubscriptionDetalleDividendoFilterInput
+  ) {
+    onUpdateDetalleDividendo(filter: $filter) {
       id
       ddiv_usuario
       ddiv_secuencial
@@ -508,8 +554,10 @@ export const onUpdateDetalleDividendo = /* GraphQL */ `
   }
 `;
 export const onDeleteDetalleDividendo = /* GraphQL */ `
-  subscription OnDeleteDetalleDividendo {
-    onDeleteDetalleDividendo {
+  subscription OnDeleteDetalleDividendo(
+    $filter: ModelSubscriptionDetalleDividendoFilterInput
+  ) {
+    onDeleteDetalleDividendo(filter: $filter) {
       id
       ddiv_usuario
       ddiv_secuencial
@@ -533,8 +581,10 @@ export const onDeleteDetalleDividendo = /* GraphQL */ `
   }
 `;
 export const onCreateDividendoNuevo = /* GraphQL */ `
-  subscription OnCreateDividendoNuevo {
-    onCreateDividendoNuevo {
+  subscription OnCreateDividendoNuevo(
+    $filter: ModelSubscriptionDividendoNuevoFilterInput
+  ) {
+    onCreateDividendoNuevo(filter: $filter) {
       id
       div_periodo
       div_concepto
@@ -548,8 +598,10 @@ export const onCreateDividendoNuevo = /* GraphQL */ `
   }
 `;
 export const onUpdateDividendoNuevo = /* GraphQL */ `
-  subscription OnUpdateDividendoNuevo {
-    onUpdateDividendoNuevo {
+  subscription OnUpdateDividendoNuevo(
+    $filter: ModelSubscriptionDividendoNuevoFilterInput
+  ) {
+    onUpdateDividendoNuevo(filter: $filter) {
       id
       div_periodo
       div_concepto
@@ -563,8 +615,10 @@ export const onUpdateDividendoNuevo = /* GraphQL */ `
   }
 `;
 export const onDeleteDividendoNuevo = /* GraphQL */ `
-  subscription OnDeleteDividendoNuevo {
-    onDeleteDividendoNuevo {
+  subscription OnDeleteDividendoNuevo(
+    $filter: ModelSubscriptionDividendoNuevoFilterInput
+  ) {
+    onDeleteDividendoNuevo(filter: $filter) {
       id
       div_periodo
       div_concepto
@@ -578,8 +632,8 @@ export const onDeleteDividendoNuevo = /* GraphQL */ `
   }
 `;
 export const onCreatePais = /* GraphQL */ `
-  subscription OnCreatePais {
-    onCreatePais {
+  subscription OnCreatePais($filter: ModelSubscriptionPaisFilterInput) {
+    onCreatePais(filter: $filter) {
       id
       nombre
       nombreCorto
@@ -594,8 +648,8 @@ export const onCreatePais = /* GraphQL */ `
   }
 `;
 export const onUpdatePais = /* GraphQL */ `
-  subscription OnUpdatePais {
-    onUpdatePais {
+  subscription OnUpdatePais($filter: ModelSubscriptionPaisFilterInput) {
+    onUpdatePais(filter: $filter) {
       id
       nombre
       nombreCorto
@@ -610,8 +664,8 @@ export const onUpdatePais = /* GraphQL */ `
   }
 `;
 export const onDeletePais = /* GraphQL */ `
-  subscription OnDeletePais {
-    onDeletePais {
+  subscription OnDeletePais($filter: ModelSubscriptionPaisFilterInput) {
+    onDeletePais(filter: $filter) {
       id
       nombre
       nombreCorto
@@ -626,8 +680,10 @@ export const onDeletePais = /* GraphQL */ `
   }
 `;
 export const onCreateProvincia = /* GraphQL */ `
-  subscription OnCreateProvincia {
-    onCreateProvincia {
+  subscription OnCreateProvincia(
+    $filter: ModelSubscriptionProvinciaFilterInput
+  ) {
+    onCreateProvincia(filter: $filter) {
       id
       nombre
       Pais
@@ -639,8 +695,10 @@ export const onCreateProvincia = /* GraphQL */ `
   }
 `;
 export const onUpdateProvincia = /* GraphQL */ `
-  subscription OnUpdateProvincia {
-    onUpdateProvincia {
+  subscription OnUpdateProvincia(
+    $filter: ModelSubscriptionProvinciaFilterInput
+  ) {
+    onUpdateProvincia(filter: $filter) {
       id
       nombre
       Pais
@@ -652,8 +710,10 @@ export const onUpdateProvincia = /* GraphQL */ `
   }
 `;
 export const onDeleteProvincia = /* GraphQL */ `
-  subscription OnDeleteProvincia {
-    onDeleteProvincia {
+  subscription OnDeleteProvincia(
+    $filter: ModelSubscriptionProvinciaFilterInput
+  ) {
+    onDeleteProvincia(filter: $filter) {
       id
       nombre
       Pais
@@ -665,8 +725,8 @@ export const onDeleteProvincia = /* GraphQL */ `
   }
 `;
 export const onCreateCiudad = /* GraphQL */ `
-  subscription OnCreateCiudad {
-    onCreateCiudad {
+  subscription OnCreateCiudad($filter: ModelSubscriptionCiudadFilterInput) {
+    onCreateCiudad(filter: $filter) {
       id
       nombre
       Provincia
@@ -678,8 +738,8 @@ export const onCreateCiudad = /* GraphQL */ `
   }
 `;
 export const onUpdateCiudad = /* GraphQL */ `
-  subscription OnUpdateCiudad {
-    onUpdateCiudad {
+  subscription OnUpdateCiudad($filter: ModelSubscriptionCiudadFilterInput) {
+    onUpdateCiudad(filter: $filter) {
       id
       nombre
       Provincia
@@ -691,8 +751,8 @@ export const onUpdateCiudad = /* GraphQL */ `
   }
 `;
 export const onDeleteCiudad = /* GraphQL */ `
-  subscription OnDeleteCiudad {
-    onDeleteCiudad {
+  subscription OnDeleteCiudad($filter: ModelSubscriptionCiudadFilterInput) {
+    onDeleteCiudad(filter: $filter) {
       id
       nombre
       Provincia
@@ -704,8 +764,10 @@ export const onDeleteCiudad = /* GraphQL */ `
   }
 `;
 export const onCreateAccionista = /* GraphQL */ `
-  subscription OnCreateAccionista {
-    onCreateAccionista {
+  subscription OnCreateAccionista(
+    $filter: ModelSubscriptionAccionistaFilterInput
+  ) {
+    onCreateAccionista(filter: $filter) {
       id
       acc_decevale
       acc_estado
@@ -741,8 +803,10 @@ export const onCreateAccionista = /* GraphQL */ `
   }
 `;
 export const onUpdateAccionista = /* GraphQL */ `
-  subscription OnUpdateAccionista {
-    onUpdateAccionista {
+  subscription OnUpdateAccionista(
+    $filter: ModelSubscriptionAccionistaFilterInput
+  ) {
+    onUpdateAccionista(filter: $filter) {
       id
       acc_decevale
       acc_estado
@@ -778,8 +842,10 @@ export const onUpdateAccionista = /* GraphQL */ `
   }
 `;
 export const onDeleteAccionista = /* GraphQL */ `
-  subscription OnDeleteAccionista {
-    onDeleteAccionista {
+  subscription OnDeleteAccionista(
+    $filter: ModelSubscriptionAccionistaFilterInput
+  ) {
+    onDeleteAccionista(filter: $filter) {
       id
       acc_decevale
       acc_estado
@@ -815,8 +881,8 @@ export const onDeleteAccionista = /* GraphQL */ `
   }
 `;
 export const onCreateHeredero = /* GraphQL */ `
-  subscription OnCreateHeredero {
-    onCreateHeredero {
+  subscription OnCreateHeredero($filter: ModelSubscriptionHerederoFilterInput) {
+    onCreateHeredero(filter: $filter) {
       id
       her_identificacion
       her_nombre
@@ -829,8 +895,8 @@ export const onCreateHeredero = /* GraphQL */ `
   }
 `;
 export const onUpdateHeredero = /* GraphQL */ `
-  subscription OnUpdateHeredero {
-    onUpdateHeredero {
+  subscription OnUpdateHeredero($filter: ModelSubscriptionHerederoFilterInput) {
+    onUpdateHeredero(filter: $filter) {
       id
       her_identificacion
       her_nombre
@@ -843,8 +909,8 @@ export const onUpdateHeredero = /* GraphQL */ `
   }
 `;
 export const onDeleteHeredero = /* GraphQL */ `
-  subscription OnDeleteHeredero {
-    onDeleteHeredero {
+  subscription OnDeleteHeredero($filter: ModelSubscriptionHerederoFilterInput) {
+    onDeleteHeredero(filter: $filter) {
       id
       her_identificacion
       her_nombre
@@ -857,8 +923,10 @@ export const onDeleteHeredero = /* GraphQL */ `
   }
 `;
 export const onCreateParametro = /* GraphQL */ `
-  subscription OnCreateParametro {
-    onCreateParametro {
+  subscription OnCreateParametro(
+    $filter: ModelSubscriptionParametroFilterInput
+  ) {
+    onCreateParametro(filter: $filter) {
       id
       cantidadEmitida
       valorNominal
@@ -875,8 +943,10 @@ export const onCreateParametro = /* GraphQL */ `
   }
 `;
 export const onUpdateParametro = /* GraphQL */ `
-  subscription OnUpdateParametro {
-    onUpdateParametro {
+  subscription OnUpdateParametro(
+    $filter: ModelSubscriptionParametroFilterInput
+  ) {
+    onUpdateParametro(filter: $filter) {
       id
       cantidadEmitida
       valorNominal
@@ -893,8 +963,10 @@ export const onUpdateParametro = /* GraphQL */ `
   }
 `;
 export const onDeleteParametro = /* GraphQL */ `
-  subscription OnDeleteParametro {
-    onDeleteParametro {
+  subscription OnDeleteParametro(
+    $filter: ModelSubscriptionParametroFilterInput
+  ) {
+    onDeleteParametro(filter: $filter) {
       id
       cantidadEmitida
       valorNominal
@@ -911,8 +983,10 @@ export const onDeleteParametro = /* GraphQL */ `
   }
 `;
 export const onCreateParametroArchive = /* GraphQL */ `
-  subscription OnCreateParametroArchive {
-    onCreateParametroArchive {
+  subscription OnCreateParametroArchive(
+    $filter: ModelSubscriptionParametroArchiveFilterInput
+  ) {
+    onCreateParametroArchive(filter: $filter) {
       id
       fecha
       moneda
@@ -968,8 +1042,10 @@ export const onCreateParametroArchive = /* GraphQL */ `
   }
 `;
 export const onUpdateParametroArchive = /* GraphQL */ `
-  subscription OnUpdateParametroArchive {
-    onUpdateParametroArchive {
+  subscription OnUpdateParametroArchive(
+    $filter: ModelSubscriptionParametroArchiveFilterInput
+  ) {
+    onUpdateParametroArchive(filter: $filter) {
       id
       fecha
       moneda
@@ -1025,8 +1101,10 @@ export const onUpdateParametroArchive = /* GraphQL */ `
   }
 `;
 export const onDeleteParametroArchive = /* GraphQL */ `
-  subscription OnDeleteParametroArchive {
-    onDeleteParametroArchive {
+  subscription OnDeleteParametroArchive(
+    $filter: ModelSubscriptionParametroArchiveFilterInput
+  ) {
+    onDeleteParametroArchive(filter: $filter) {
       id
       fecha
       moneda
@@ -1082,8 +1160,8 @@ export const onDeleteParametroArchive = /* GraphQL */ `
   }
 `;
 export const onCreateAsamblea = /* GraphQL */ `
-  subscription OnCreateAsamblea {
-    onCreateAsamblea {
+  subscription OnCreateAsamblea($filter: ModelSubscriptionAsambleaFilterInput) {
+    onCreateAsamblea(filter: $filter) {
       id
       tipo
       fecha
@@ -1146,8 +1224,8 @@ export const onCreateAsamblea = /* GraphQL */ `
   }
 `;
 export const onUpdateAsamblea = /* GraphQL */ `
-  subscription OnUpdateAsamblea {
-    onUpdateAsamblea {
+  subscription OnUpdateAsamblea($filter: ModelSubscriptionAsambleaFilterInput) {
+    onUpdateAsamblea(filter: $filter) {
       id
       tipo
       fecha
@@ -1210,8 +1288,8 @@ export const onUpdateAsamblea = /* GraphQL */ `
   }
 `;
 export const onDeleteAsamblea = /* GraphQL */ `
-  subscription OnDeleteAsamblea {
-    onDeleteAsamblea {
+  subscription OnDeleteAsamblea($filter: ModelSubscriptionAsambleaFilterInput) {
+    onDeleteAsamblea(filter: $filter) {
       id
       tipo
       fecha
@@ -1274,8 +1352,10 @@ export const onDeleteAsamblea = /* GraphQL */ `
   }
 `;
 export const onCreateTituloxJunta = /* GraphQL */ `
-  subscription OnCreateTituloxJunta {
-    onCreateTituloxJunta {
+  subscription OnCreateTituloxJunta(
+    $filter: ModelSubscriptionTituloxJuntaFilterInput
+  ) {
+    onCreateTituloxJunta(filter: $filter) {
       id
       asambleaID
       accionistaID
@@ -1292,8 +1372,10 @@ export const onCreateTituloxJunta = /* GraphQL */ `
   }
 `;
 export const onUpdateTituloxJunta = /* GraphQL */ `
-  subscription OnUpdateTituloxJunta {
-    onUpdateTituloxJunta {
+  subscription OnUpdateTituloxJunta(
+    $filter: ModelSubscriptionTituloxJuntaFilterInput
+  ) {
+    onUpdateTituloxJunta(filter: $filter) {
       id
       asambleaID
       accionistaID
@@ -1310,8 +1392,10 @@ export const onUpdateTituloxJunta = /* GraphQL */ `
   }
 `;
 export const onDeleteTituloxJunta = /* GraphQL */ `
-  subscription OnDeleteTituloxJunta {
-    onDeleteTituloxJunta {
+  subscription OnDeleteTituloxJunta(
+    $filter: ModelSubscriptionTituloxJuntaFilterInput
+  ) {
+    onDeleteTituloxJunta(filter: $filter) {
       id
       asambleaID
       accionistaID
@@ -1328,8 +1412,10 @@ export const onDeleteTituloxJunta = /* GraphQL */ `
   }
 `;
 export const onCreateAccionistasxJunta = /* GraphQL */ `
-  subscription OnCreateAccionistasxJunta {
-    onCreateAccionistasxJunta {
+  subscription OnCreateAccionistasxJunta(
+    $filter: ModelSubscriptionAccionistasxJuntaFilterInput
+  ) {
+    onCreateAccionistasxJunta(filter: $filter) {
       id
       asambleaID
       accionistaID
@@ -1364,8 +1450,10 @@ export const onCreateAccionistasxJunta = /* GraphQL */ `
   }
 `;
 export const onUpdateAccionistasxJunta = /* GraphQL */ `
-  subscription OnUpdateAccionistasxJunta {
-    onUpdateAccionistasxJunta {
+  subscription OnUpdateAccionistasxJunta(
+    $filter: ModelSubscriptionAccionistasxJuntaFilterInput
+  ) {
+    onUpdateAccionistasxJunta(filter: $filter) {
       id
       asambleaID
       accionistaID
@@ -1400,8 +1488,10 @@ export const onUpdateAccionistasxJunta = /* GraphQL */ `
   }
 `;
 export const onDeleteAccionistasxJunta = /* GraphQL */ `
-  subscription OnDeleteAccionistasxJunta {
-    onDeleteAccionistasxJunta {
+  subscription OnDeleteAccionistasxJunta(
+    $filter: ModelSubscriptionAccionistasxJuntaFilterInput
+  ) {
+    onDeleteAccionistasxJunta(filter: $filter) {
       id
       asambleaID
       accionistaID
@@ -1436,8 +1526,10 @@ export const onDeleteAccionistasxJunta = /* GraphQL */ `
   }
 `;
 export const onCreateAccionistaArchive = /* GraphQL */ `
-  subscription OnCreateAccionistaArchive {
-    onCreateAccionistaArchive {
+  subscription OnCreateAccionistaArchive(
+    $filter: ModelSubscriptionAccionistaArchiveFilterInput
+  ) {
+    onCreateAccionistaArchive(filter: $filter) {
       fecha
       id
       tipoIdentificacion
@@ -1462,8 +1554,10 @@ export const onCreateAccionistaArchive = /* GraphQL */ `
   }
 `;
 export const onUpdateAccionistaArchive = /* GraphQL */ `
-  subscription OnUpdateAccionistaArchive {
-    onUpdateAccionistaArchive {
+  subscription OnUpdateAccionistaArchive(
+    $filter: ModelSubscriptionAccionistaArchiveFilterInput
+  ) {
+    onUpdateAccionistaArchive(filter: $filter) {
       fecha
       id
       tipoIdentificacion
@@ -1488,8 +1582,10 @@ export const onUpdateAccionistaArchive = /* GraphQL */ `
   }
 `;
 export const onDeleteAccionistaArchive = /* GraphQL */ `
-  subscription OnDeleteAccionistaArchive {
-    onDeleteAccionistaArchive {
+  subscription OnDeleteAccionistaArchive(
+    $filter: ModelSubscriptionAccionistaArchiveFilterInput
+  ) {
+    onDeleteAccionistaArchive(filter: $filter) {
       fecha
       id
       tipoIdentificacion
@@ -1514,8 +1610,10 @@ export const onDeleteAccionistaArchive = /* GraphQL */ `
   }
 `;
 export const onCreateCertificado = /* GraphQL */ `
-  subscription OnCreateCertificado {
-    onCreateCertificado {
+  subscription OnCreateCertificado(
+    $filter: ModelSubscriptionCertificadoFilterInput
+  ) {
+    onCreateCertificado(filter: $filter) {
       id
       cer_accionista_id
       cer_nombre
@@ -1534,8 +1632,10 @@ export const onCreateCertificado = /* GraphQL */ `
   }
 `;
 export const onUpdateCertificado = /* GraphQL */ `
-  subscription OnUpdateCertificado {
-    onUpdateCertificado {
+  subscription OnUpdateCertificado(
+    $filter: ModelSubscriptionCertificadoFilterInput
+  ) {
+    onUpdateCertificado(filter: $filter) {
       id
       cer_accionista_id
       cer_nombre
@@ -1554,8 +1654,10 @@ export const onUpdateCertificado = /* GraphQL */ `
   }
 `;
 export const onDeleteCertificado = /* GraphQL */ `
-  subscription OnDeleteCertificado {
-    onDeleteCertificado {
+  subscription OnDeleteCertificado(
+    $filter: ModelSubscriptionCertificadoFilterInput
+  ) {
+    onDeleteCertificado(filter: $filter) {
       id
       cer_accionista_id
       cer_nombre
