@@ -63,6 +63,7 @@
   },
   "overrides": {
     "@aws-cdk/toolkit-lib": "1.40.0",
-    "unzipper": "^0.12.5"
+    "unzipper": "^0.12.5",
+    "typescript": "$typescript"
   }
 }
