@@ -8,7 +8,7 @@ import { createTheme,ThemeProvider } from '@material-ui/core/styles';
 import CssBaseline from "@material-ui/core/CssBaseline";
 
 import { Amplify } from 'aws-amplify';
-import config from './aws-exports';
+import config from './amplify_outputs.json';
 Amplify.configure(config);
 
 const myTheme = createTheme({

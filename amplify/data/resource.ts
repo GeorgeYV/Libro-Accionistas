@@ -1,4 +1,8 @@
-type AumentoCapital @model @auth(rules: [{allow: public}]) {
+import { defineData } from '@aws-amplify/backend';
+import type { Backend } from '../backend';
+import { aws_iam } from 'aws-cdk-lib';
+
+const schema = `type AumentoCapital @model @auth(rules: [{allow: public}]) {
   id: ID!
   aum_cap_valor_nominal: Float
   aum_cap_capital: Float
@@ -404,4 +408,70 @@ type Certificado @model @auth(rules: [{allow: public}]) {
   cer_estado: String!
   cer_fecha_baja: String
   cer_motivo_baja: String
+}
+`;
+
+export const data = defineData({
+  migratedAmplifyGen1DynamoDbTableMappings: [
+    {
+      //The "branchName" variable needs to be the same as your deployment branch if you want to reuse your Gen1 app tables
+      branchName: 'gen2-ensayo',
+      modelNameToTableNameMapping: {
+        AumentoCapital: 'AumentoCapital-cil5jnl2j5apnmz6oxtdakp6qq-ensayo',
+        AccionistaOperacion:
+          'AccionistaOperacion-cil5jnl2j5apnmz6oxtdakp6qq-ensayo',
+        TituloPorOperacion:
+          'TituloPorOperacion-cil5jnl2j5apnmz6oxtdakp6qq-ensayo',
+        Operacion: 'Operacion-cil5jnl2j5apnmz6oxtdakp6qq-ensayo',
+        Titulo: 'Titulo-cil5jnl2j5apnmz6oxtdakp6qq-ensayo',
+        PersonaNatural: 'PersonaNatural-cil5jnl2j5apnmz6oxtdakp6qq-ensayo',
+        PersonaJuridica: 'PersonaJuridica-cil5jnl2j5apnmz6oxtdakp6qq-ensayo',
+        Conyuge: 'Conyuge-cil5jnl2j5apnmz6oxtdakp6qq-ensayo',
+        DividendosTitulos:
+          'DividendosTitulos-cil5jnl2j5apnmz6oxtdakp6qq-ensayo',
+        DetalleDividendo: 'DetalleDividendo-cil5jnl2j5apnmz6oxtdakp6qq-ensayo',
+        DividendoNuevo: 'DividendoNuevo-cil5jnl2j5apnmz6oxtdakp6qq-ensayo',
+        Pais: 'Pais-cil5jnl2j5apnmz6oxtdakp6qq-ensayo',
+        Provincia: 'Provincia-cil5jnl2j5apnmz6oxtdakp6qq-ensayo',
+        Ciudad: 'Ciudad-cil5jnl2j5apnmz6oxtdakp6qq-ensayo',
+        Accionista: 'Accionista-cil5jnl2j5apnmz6oxtdakp6qq-ensayo',
+        Heredero: 'Heredero-cil5jnl2j5apnmz6oxtdakp6qq-ensayo',
+        Parametro: 'Parametro-cil5jnl2j5apnmz6oxtdakp6qq-ensayo',
+        ParametroArchive: 'ParametroArchive-cil5jnl2j5apnmz6oxtdakp6qq-ensayo',
+        Asamblea: 'Asamblea-cil5jnl2j5apnmz6oxtdakp6qq-ensayo',
+        TituloxJunta: 'TituloxJunta-cil5jnl2j5apnmz6oxtdakp6qq-ensayo',
+        AccionistasxJunta:
+          'AccionistasxJunta-cil5jnl2j5apnmz6oxtdakp6qq-ensayo',
+        AccionistaArchive:
+          'AccionistaArchive-cil5jnl2j5apnmz6oxtdakp6qq-ensayo',
+        Certificado: 'Certificado-cil5jnl2j5apnmz6oxtdakp6qq-ensayo',
+      },
+    },
+  ],
+  authorizationModes: {
+    defaultAuthorizationMode: 'apiKey',
+    apiKeyAuthorizationMode: {
+      expiresInDays: 30,
+      description: 'api key description',
+    },
+  },
+  schema,
+});
+
+export function applyEscapeHatches(backend: Backend) {
+  const cfnGraphqlApi = backend.data.resources.cfnResources.cfnGraphqlApi;
+  cfnGraphqlApi.additionalAuthenticationProviders = [
+    {
+      authenticationType: 'AWS_IAM',
+    },
+  ];
+  backend.auth.resources.authenticatedUserIamRole.addToPrincipalPolicy(
+    new aws_iam.PolicyStatement({
+      effect: aws_iam.Effect.ALLOW,
+      actions: ['appsync:GraphQL'],
+      resources: [
+        `arn:aws:appsync:${backend.data.stack.region}:${backend.data.stack.account}:apis/cil5jnl2j5apnmz6oxtdakp6qq/*`,
+      ],
+    })
+  );
 }
