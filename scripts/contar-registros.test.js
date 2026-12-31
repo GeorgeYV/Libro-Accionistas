@@ -51,10 +51,10 @@ for (const romper of [
   assert.strictEqual(resumen(l).invariantes.totalEmitido, false);
 }
 
-// Mientras exista el esquema Gen 1, la lista de modelos debe cubrirlo entero.
-const esquema = path.join(__dirname, '../amplify/backend/api/libroaccionistas/schema.graphql');
+// La lista de modelos debe cubrirlo entero.
+const esquema = path.join(__dirname, '../amplify/data/resource.ts');
 if (fs.existsSync(esquema)) {
-  const modelos = [...fs.readFileSync(esquema, 'utf8').matchAll(/^type (\w+)[^{\n]*@model/gm)].map((m) => m[1]);
+  const modelos = [...fs.readFileSync(esquema, 'utf8').matchAll(/^(?:const schema = `)?type (\w+)[^{\n]*@model/gm)].map((m) => m[1]);
   assert.deepStrictEqual(Object.keys(MODELOS).sort(), modelos.sort());
 }
 

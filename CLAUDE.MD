@@ -38,7 +38,7 @@ Verificar cambios con `npm run build` (falla si hay errores de sintaxis/imports)
 ```text
 src/
 ├── App.js                  # Login Amplify + rutas según grupo Cognito
-├── index.js                # Amplify.configure(aws-exports), ThemeProvider, BrowserRouter
+├── index.js                # Amplify.configure(amplify_outputs.json), ThemeProvider, BrowserRouter
 ├── components/             # layout, header, sidebar (menú por perfil), utilidades
 │   └── manejoAccionistas.js  # helpers: obtener accionista completo (PN/PJ/cónyuge), validaciones
 ├── views/                  # una vista = una pantalla/operación (archivos .jsx grandes, 300–2200 líneas)
@@ -46,14 +46,14 @@ src/
 ├── services/               # acceso a datos (API/Storage) por dominio
 ├── utils/                  # lógica pura con tests (*.test.js)
 └── images/                 # logos, fondos de certificado, logobase64.js para PDFs
-amplify/backend/api/libroaccionistas/schema.graphql   # FUENTE DE VERDAD del modelo de datos
+amplify/data/resource.ts      # backend Gen 2; el esquema (SDL) es la FUENTE DE VERDAD del modelo de datos
 ```
 
 ### Archivos generados / sensibles — no editar a mano
 - `src/graphql/*.js`, `src/graphql/schema.json`: se regeneran con `amplify codegen` / `amplify push`
   tras cambiar `schema.graphql`. Si se necesita una query personalizada, crearla en un archivo aparte
   (p. ej. `src/graphql/customQueries.js`), no dentro de los generados.
-- `src/aws-exports.js`, `src/amplifyconfiguration.json`: config del entorno (gitignored). No commitear ni imprimir su contenido.
+- `amplify_outputs.json`, `src/amplify_outputs.json`: config del entorno con la API key (gitignored). No commitear ni imprimir su contenido.
 - `amplify/#current-cloud-backend`, `amplify-meta.json`, `team-provider-info.json`: estado de Amplify CLI.
 - **Nunca** ejecutar `amplify push`, `amplify publish` ni cambiar recursos AWS sin confirmación explícita: afecta datos reales.
 
